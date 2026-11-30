@@ -11,7 +11,7 @@
     {
       "name": "shield24-bitrix24",
       "source": "./",
-      "description": "Work with your Bitrix24 portal from Claude through the OIA Shield24 connector."
+      "description": "Work with your Bitrix24 portal through the OIA Shield24 connector, with the bitrix24-portal and bitrix24-developer skills."
     }
   ]
 }
