@@ -1,10 +1,12 @@
 {
   "name": "shield24-bitrix24",
-  "version": "0.4.0",
+  "displayName": "OIA Shield24 for Bitrix24",
+  "version": "0.4.1",
   "description": "Work with your Bitrix24 portal through the OIA Shield24 connector, with your portal admin's permissions and your own Bitrix24 rights. Three skills: bitrix24-portal for everyday work with CRM records, activities and tasks, bitrix24-sales-insights for pipeline reviews, forecasts and team reports, and bitrix24-developer for calling the Bitrix24 REST API and building apps.",
   "author": {
-    "name": "InfinityBHT",
-    "url": "https://github.com/zetagalactic"
+    "name": "InfinityBHT, LLC",
+    "email": "developers@infinitybht.com",
+    "url": "https://oia-shield24.infinitybht.app"
   },
   "homepage": "https://github.com/zetagalactic/shield24-bitrix24",
   "repository": "https://github.com/zetagalactic/shield24-bitrix24",

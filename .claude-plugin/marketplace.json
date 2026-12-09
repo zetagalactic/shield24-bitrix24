@@ -1,8 +1,9 @@
 {
   "name": "shield24-bitrix24",
   "owner": {
-    "name": "InfinityBHT",
-    "url": "https://github.com/zetagalactic"
+    "name": "InfinityBHT, LLC",
+    "email": "developers@infinitybht.com",
+    "url": "https://oia-shield24.infinitybht.app"
   },
   "metadata": {
     "description": "The shield24-bitrix24 plugin: Bitrix24 for Claude through the OIA Shield24 connector."
@@ -10,6 +11,7 @@
   "plugins": [
     {
       "name": "shield24-bitrix24",
+      "displayName": "OIA Shield24 for Bitrix24",
       "source": "./",
       "description": "Work with your Bitrix24 portal through the OIA Shield24 connector, with the bitrix24-portal, bitrix24-sales-insights and bitrix24-developer skills."
     }
