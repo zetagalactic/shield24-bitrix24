@@ -22,7 +22,7 @@ Methods are lowercase and dot-separated (`crm.deal.list`). `/rest/api/<method>` 
 
 ```
 curl -X POST "https://oia-shield24.infinitybht.app/rest/crm.deal.list" \
-  -H "Authorization: Bearer $OIA_KEY" -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_ENDPOINT_KEY" -H "Content-Type: application/json" \
   -d '{"filter":{"STAGE_ID":"NEW"},"select":["ID","TITLE"]}'
 ```
 

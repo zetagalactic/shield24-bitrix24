@@ -8,7 +8,7 @@ skills that teach any agent how Bitrix24 works and how to act inside a portal wi
 > This plugin is published by InfinityBHT, the maker of OIA Shield24. It is not made or endorsed by
 > Bitrix24.
 
-Version 0.3.1.
+Version 0.3.2.
 
 ## What this plugin connects to
 
