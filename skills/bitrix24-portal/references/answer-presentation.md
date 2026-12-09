@@ -37,7 +37,7 @@ Write each row once. When you draw, the rows live only in the visual, and the Ma
 
 ## The offer
 
-End a List or a Report with one short line that offers the next view, worded for the case: "Want this as a timeline?", "Show it per person?", "Want this as a funnel?". When you drew a visual, offer another view from the use-case map that fits the data; the offer goes after the visual. When you did not draw, offer a Markdown rearrangement.
+End a List or a Report with one short line that offers the next view, worded for the case: "Want this as a timeline?", "Split it by pipeline?", "Want this as a funnel?". When you drew a visual, offer another view from the use-case map that fits the data; the offer goes after the visual. When you did not draw, offer a Markdown rearrangement.
 
 - No offer after an Answer, after a write, or next to a question that asks for a yes.
 - At most one offer per answer.
@@ -122,7 +122,7 @@ Report:
 
 The largest group is New: 12 have no activity planned.
 
-Show it per person?
+Want this as a funnel?
 ```
 
 Brief:
@@ -147,7 +147,7 @@ What the Markdown table holds, and the view topic that draws the same case.
 - **Deals by stage or pipeline:** one row per stage with the count, the amount per currency and a text bar; one row per pipeline for several. View: `visuals-funnel`.
 - **Activities due today or overdue:** Status, Type, Subject, Record, Due; overdue first, then due today, each by time. View: `visuals-agenda`.
 - **E-mail and SMS, in against out:** one row per channel with In, Out and Unanswered, then the unanswered ones in one line. Say which day or range and whose activities you counted. View: `visuals-split`.
-- **Counts per person or per group:** one row per person with the count, its base and a text bar. View: `visuals-bar-list`.
+- **Counts per group:** one row per pipeline, stage or period with the count, its base and a text bar; never one row per named person. View: `visuals-bar-list`.
 - **One record:** a two-column table of the fields the person cares about, with the next and the last activity, not every field. View: `visuals-record-card`.
 - **Tasks:** Status, Task, Deadline, Creator, sorted by deadline, in the statuses and role names the portal returns. View: `visuals-record-list`, or `visuals-agenda` by deadline.
 - **Records with no recent activity:** Status, Deal, Stage, Amount, Last activity; state the cut-off date and leave out the records that do not match. View: `visuals-record-list`.

@@ -53,7 +53,7 @@ Per-method versions come from a verified list, never from the name: `crm.item.li
 - Commands run in order, and a later one can use an earlier result with the reference shown above.
 - The answer is HTTP 200 even when commands fail. Look in `result_error`, keyed like `cmd`; results are in `result`, with `result_total` and `result_next` for lists.
 - `halt` set to 0 runs every command; 1 stops at the first error.
-- **Counts without paging.** For a count per person, stage or period, send one list command per filter with a one-field select. `result_total` holds each command's count, so 50 counts cost one request and no page is read. Name each command by what it counts.
+- **Counts without paging.** For a count per stage or period, send one list command per filter with a one-field select. `result_total` holds each command's count, so 50 counts cost one request and no page is read. Name each command by what it counts.
 - Batch saves requests against the rate limit, not time: the time of its commands counts, at half weight, against the method time of `batch` itself.
 - REST 3.0 has its own batch, a JSON list of objects with method and query, at /rest/api/. There an error in one element fails the whole batch. Through a gateway endpoint every call in it is checked, and event methods cannot run inside any batch (`reach-rest`).
 

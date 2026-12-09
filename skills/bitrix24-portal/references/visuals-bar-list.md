@@ -10,7 +10,7 @@ Paste the core kit from [Drawing answers as inline visuals](visuals.md), then th
 
 ### Bar list
 
-A count per group: to-dos per person, deals per pipeline, calls per day, days in each stage.
+A count per group: deals per pipeline, calls per day, days in each stage. Never a group per named person.
 
 ```html
 <div class="oia-kit">
@@ -20,14 +20,13 @@ A count per group: to-dos per person, deals per pipeline, calls per day, days in
 </div>
 ```
 
-Fill: at most 8 rows. People and other groups: largest first, the top 8. Stages: the first 8 in portal order. Past 8, add the note; {unit}: "people", "stages" or "pipelines". Width: the count over the largest count shown, times 100, rounded. Lead: for a stage, the dot with the stage's colour, as above; for a person, an oia-avatar with initials and aria-hidden="true" instead; else leave the lead out. Bar colour: the stage's colour, else var(--oia-s5). No groups: oia-empty "None". {base or amounts}: the base of the count ("of 14 open to-dos"), or the amount per currency ("41,000 USD, 2,000 EUR"), never summed; none: drop that div.
-- People: always give the base, and write no rank number and no best or worst. Several measures, or a team row: draw a Scorecard instead.
+Fill: at most 8 rows. Groups: largest first, the top 8. Stages: the first 8 in portal order. Past 8, add the note; {unit}: "stages" or "pipelines". Width: the count over the largest count shown, times 100, rounded. Lead: for a stage, the dot with the stage's colour, as above; else leave the lead out. Bar colour: the stage's colour, else var(--oia-s5). No groups: oia-empty "None". {base or amounts}: the base of the count ("of 14 open to-dos"), or the amount per currency ("41,000 USD, 2,000 EUR"), never summed; none: drop that div.
 - Stage ageing: one row per open stage in portal order. {count} is "{n} days": the median of the whole days since `movedTime` over the deals now in the stage; the width is that median over the largest. The sub-line is its base ("9 deals, longest 41 days"). Say once that the days run from the last stage change.
 
 ```html
 <div class="oia-kit">
-<h2 class="oia-sr">Overdue to-dos per person, Mira Kent has 6.</h2>
-<div class="oia-row"><span class="oia-row-lead"><span class="oia-avatar" aria-hidden="true">MK</span></span><div class="oia-row-main"><div>Mira Kent</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:100%"></div></div><div class="oia-row-sub">of 14 open to-dos</div></div><div class="oia-row-end">6</div></div>
-<div class="oia-row"><span class="oia-row-lead"><span class="oia-avatar" aria-hidden="true">JD</span></span><div class="oia-row-main"><div>Jamie Doe</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:33%"></div></div><div class="oia-row-sub">of 9 open to-dos</div></div><div class="oia-row-end">2</div></div>
+<h2 class="oia-sr">Open deals per pipeline, Sales has 12.</h2>
+<div class="oia-row"><div class="oia-row-main"><div>Sales</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:100%"></div></div><div class="oia-row-sub">41,000 USD</div></div><div class="oia-row-end">12</div></div>
+<div class="oia-row"><div class="oia-row-main"><div>Partners</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:33%"></div></div><div class="oia-row-sub">9,000 USD</div></div><div class="oia-row-end">4</div></div>
 </div>
 ```

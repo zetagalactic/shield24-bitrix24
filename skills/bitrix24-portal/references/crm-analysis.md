@@ -88,17 +88,18 @@ A list comes in pages and reports how many records match, never their summed amo
 - A count can come from the reported total.
 - A sum, an average, a win rate, a ranking, a "top 10" or a "largest" needs every matching record. Read every page, or narrow the filter until the pages are few.
 - When you stop early, name what the figure covers: "of the 50 most recently changed deals", never a bare total.
-- A count per person, stage or period needs no pages. Send one `batch` with a list command per filter and read each total, or with a REST 3.0 count method such as `crm.deal.aggregate` per filter (`rest-calls`). Up to 50 counts in one call. The count methods count only: a sum still needs the records.
+- A count per stage or period needs no pages. Send one `batch` with a list command per filter and read each total, or with a REST 3.0 count method such as `crm.deal.aggregate` per filter (`rest-calls`). Up to 50 counts in one call. The count methods count only: a sum still needs the records.
 - A ranking needs the list sorted by the ranked value, or every page read. The first page of a list sorted by change date holds the latest deals, not the largest.
 - Sum amounts per currency. Say how many records have amount 0: on many portals most open deals do, and then the count says more than the amount.
 
-## Comparing people and periods
+## Comparing teams and periods
+
+- Never give a count, a measure or an order per named person: give the team's totals, and list records with their responsible person.
 
 - Same period, same measure, same definition for everyone, and say them once.
 - Put the base next to the figure: "6 overdue of 40 open to-dos" reads differently from "6 overdue".
 - A count across people is what the asker may see (`people-rights`). When rights may hide records, say "of the records you may see".
 - Leave out people who are no longer active, and say so.
-- Neutral words: highest, lowest, most, fewest. No verdict on a person. The manager draws the conclusion.
 - Compare a period with the same length before it, and say both ranges.
 
 ## What the data cannot say

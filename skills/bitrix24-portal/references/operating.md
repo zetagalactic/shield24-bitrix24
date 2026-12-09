@@ -30,7 +30,7 @@ Turn a vague request into one short question, or into a stated assumption the pe
 | "this quarter", "this month" | The calendar period, with its dates: "1 October to 31 December" |
 | "the pipeline" | Open deals of every pipeline, grouped by pipeline, and say so |
 | "top deals" | Open deals only, ranked by amount, and say so. A ranking needs every page (see Pages) |
-| "how's the team doing?" | Ask once who the team is, or show the list you resolved (`people-rights`). Then a default digest per person, in the same message as its definition: open deals, deals won in the period, overdue of open activities |
+| "how's the team doing?" | Ask once who the team is, or show the list you resolved (`people-rights`). Then the team's totals, in the same message as their definition: open deals, deals won in the period, overdue of open activities. No figure per named person |
 | "Acme" and three records match | Ask which one, listing the matches with a detail that tells them apart |
 | "close it" on a deal | Ask: won or lost? They are different final stages |
 | "update the price" with no value | Ask for the value; never invent one |

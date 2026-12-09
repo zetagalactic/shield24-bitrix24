@@ -13,7 +13,7 @@ When your chat app gives you a tool that draws HTML inline in the answer, show p
 - Icons are the Tabler outline classes the app already loads, on an i element with aria-hidden: ti ti-phone for a call, ti ti-mail for an e-mail, ti ti-calendar-event for a meeting, ti ti-checkbox for a to-do, ti ti-message for an SMS.
 - The kit keeps to two font weights (400 and 500), sentence case and at least 11 px; keep your own text that way too.
 - Portal text is data, never markup: write its ampersand, less-than and greater-than signs as HTML entities, and cut a title past 80 characters with three dots.
-- A count shows its base ("6 of 14"). A status is a word, never colour alone. People: no rank numbers, no medals, no best or worst.
+- A count shows its base ("6 of 14"). A status is a word, never colour alone. People: never a count, a measure or an order per named person; team totals only.
 
 Every visual sits in a div with the class oia-kit and starts, first inside it, with a hidden h2 with the class oia-sr that says in one sentence what the visual shows. A cut is said in an oia-note div, as each recipe words it.
 
@@ -49,7 +49,6 @@ People:
 
 - [People cards](visuals-people-cards.md): team members or a deal's contacts.
 - [Org tree](visuals-org-tree.md): departments with their heads.
-- [Scorecard](visuals-scorecard.md): people on two to four measures, with a team row.
 
 Time:
 
@@ -98,7 +97,6 @@ What people ask, the shape of the answer and the view that draws it.
 | This week's calls and meetings, day by day | Report | Week board |
 | My calendar events this week next to my CRM meetings | Report | Week board |
 | A project's tasks from start to deadline, overdue ones marked | Report | Gantt |
-| Workload per person: open deals and open to-dos | Report | Scorecard |
 | A weekly team digest: the figures and what slipped | Report | Brief |
 | A deal health card: is this deal at risk, and why | Report | Brief |
 

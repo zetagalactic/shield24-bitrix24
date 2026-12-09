@@ -2,7 +2,7 @@
 
 # Batches and counts
 
-**Batch first.** Two or more reads for one answer go in one `bitrix24_read` call with method `batch`: a count per person, stage or period, or the lists one screen needs. Up to 50 commands count as one request.
+**Batch first.** Two or more reads for one answer go in one `bitrix24_read` call with method `batch`: a count per stage or period, or the lists one screen needs. Up to 50 commands count as one request.
 
 A batch has one of two shapes, by the REST API of its methods:
 

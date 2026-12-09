@@ -34,20 +34,19 @@ Fill: three or four figures, then at most 2 lists of at most 5 rows each, the mo
 - Lists: named by the decision they serve; {list count} counts all its items. Empty: oia-empty "None".
 - {reason}: from data you read ("No activity since 2 Nov", "41 days in Proposal"). Repeats on one record: one row, an oia-muted "x{n}" badge after the title. {state}: oia-bad "At risk" or "Overdue", oia-warn "Stuck" or "Due today"; drop an empty end.
 - Status badge: a deal or a team only, when the rows give its reasons; never a person.
-- 1:1: open deals, overdue of open to-dos, activities in the range; lists "Deals to discuss", "Overdue follow-ups". Weekly digest: won, lost, new, overdue; lists: what slipped, what needs a decision. Deal health: amount, days in stage, days since last activity; one list "Why".
+- 1:1: only the lists "Deals to discuss", "Overdue follow-ups". Weekly digest: won, lost, new, overdue; lists: what slipped, what needs a decision. Deal health: amount, days in stage, days since last activity; one list "Why".
 - Note: the range, the time zone, "counts cover the records you may see".
 
 ```html
 <div class="oia-kit">
-<h2 class="oia-sr">Anna Lee, 1 to 7 Dec: 12 open deals, 5 of 14 to-dos overdue.</h2>
+<h2 class="oia-sr">Sales, 1 to 7 Dec: 4 won, 5 of 14 to-dos overdue.</h2>
 <div class="oia-stack">
-<div class="oia-card-head"><div class="oia-row-main"><div>1:1 brief: Anna Lee</div><div class="oia-row-sub">1 to 7 Dec</div></div></div>
-<div class="oia-grid oia-cols-3">
-<div class="oia-metric"><div class="oia-metric-label">Open deals</div><div class="oia-metric-value">12</div></div>
+<div class="oia-card-head"><div class="oia-row-main"><div>Weekly digest: Sales</div><div class="oia-row-sub">1 to 7 Dec</div></div></div>
+<div class="oia-grid oia-cols-2">
+<div class="oia-metric"><div class="oia-metric-label">Won</div><div class="oia-metric-value">4</div></div>
 <div class="oia-metric"><div class="oia-metric-label">Overdue to-dos</div><div class="oia-metric-value">5</div><div class="oia-metric-sub">of 14 open</div></div>
-<div class="oia-metric"><div class="oia-metric-label">Activities</div><div class="oia-metric-value">23</div></div>
 </div>
-<h3 class="oia-section">Deals to discuss<span class="oia-badge oia-muted">1</span></h3>
+<h3 class="oia-section">What slipped<span class="oia-badge oia-muted">1</span></h3>
 <div>
 <div class="oia-row"><div class="oia-row-main"><div>Garden tools</div><div class="oia-row-sub">No activity since 2 Nov</div></div><div class="oia-row-end"><span class="oia-badge oia-bad">At risk</span></div></div>
 </div>

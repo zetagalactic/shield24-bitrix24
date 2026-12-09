@@ -21,8 +21,6 @@ Use this list when the person asks what you can do for them, or when a request i
 | How many client e-mails did I receive in CRM yesterday, and from whom? | Available |
 | Did anyone reply to the e-mails I sent from CRM yesterday? | Available |
 | Show my task deadlines this week, day by day, overdue first. | Available |
-| Show my team's overdue CRM to-dos, grouped by person. | Available |
-| What did each person on my team do in CRM this week: calls, e-mails and meetings? | Available |
 | Which open deals have no amount, no contact or no company? | Available |
 | Prepare my 1:1 with \<colleague>: open deals by stage, overdue to-dos, and deals with no activity for 14 days. | Planned, not available yet |
 | What did we win and lose this month, compared with last month? | Planned, not available yet |
@@ -42,8 +40,6 @@ Where your app draws visuals inline, these are the views to use:
 | How many client e-mails did I receive in CRM yesterday, and from whom? | Report | Split |
 | Did anyone reply to the e-mails I sent from CRM yesterday? | List | Record list |
 | Show my task deadlines this week, day by day, overdue first. | Report | Week board |
-| Show my team's overdue CRM to-dos, grouped by person. | Report | Scorecard |
-| What did each person on my team do in CRM this week: calls, e-mails and meetings? | Report | Scorecard |
 | Which open deals have no amount, no contact or no company? | Report | Record list |
 | Prepare my 1:1 with \<colleague>: open deals by stage, overdue to-dos, and deals with no activity for 14 days. | Report | Brief |
 | What did we win and lose this month, compared with last month? | Report | Compare |
