@@ -70,7 +70,7 @@ The commonest integration: copy deals and their stage history to a warehouse, an
 6. **Sooner than the schedule.** An event says only that an id changed: let it trigger the same read. Keep the schedule, because an online event can be lost.
 7. **Pace and proof.** One series of requests, with a pause, and a growing delay on a limit error (`rest-calls`). After a run, compare your row count with the `total` of one counted call and report a difference.
 
-For reports on large data without code, the docs point to BI Builder. Definitions for the reports: [Analysing CRM data](crm-analysis.md).
+For reports on large data without code, the docs point to BI Builder. Definitions for the reports: [Analysing CRM data](../../bitrix24-portal/references/crm-analysis.md).
 
 ## What survives uninstall
 

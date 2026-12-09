@@ -8,7 +8,7 @@ skills that teach any agent how Bitrix24 works and how to act inside a portal wi
 > This plugin is published by InfinityBHT, the maker of OIA Shield24. It is not made or endorsed by
 > Bitrix24.
 
-Version 0.3.2.
+Version 0.4.0.
 
 ## What this plugin connects to
 
@@ -61,7 +61,8 @@ The skills are plain Markdown in the open Agent Skills layout, so other agents c
 
 - .mcp.json: the connector address.
 - skills/bitrix24-portal, skills/bitrix24-sales-insights and skills/bitrix24-developer: the three skills, each a
-  SKILL.md with its references.
+  SKILL.md. The topic files are kept once, in skills/bitrix24-portal/references; the other two skills read them
+  from there and hold only their own, so keep the three folders together.
 
 ## Privacy and data
 
