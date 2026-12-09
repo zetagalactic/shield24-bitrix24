@@ -40,6 +40,9 @@ Docs note (checked 2026-11-28): the docs mark `crm.settings.mode.get` deprecated
 - Ask `select` for the fields the answer needs. `crm.item.get` always returns the whole record.
 - Records the person may not read are left out, so two people can get different totals for the same filter.
 - "My deals" usually means `assignedById` equal to the person's user id. Say which field you used.
+- For a colleague's or a team's records, find the user ids by name first, then filter `assignedById` (the @ prefix takes a list). The answer still holds only what the asker may read, so a count about a colleague can be lower than that colleague's own: say "of the records you may see" (`people-rights`). `assignedById` is the responsible person now, not who created the record (`createdBy`) or who was responsible before.
+- The filter also takes the stage group (`stageSemanticId`) and ranges on dates and amounts, such as a `lastActivityTime` before a date (`crm-pipelines`, `crm-analysis`).
+- Leads nobody touched: `lastActivityTime` is never empty, and with no activity it repeats `createdTime`. Filter the leads still in the first status of the period, then keep the rows where the two times are equal.
 
 ```json
 {
@@ -94,6 +97,10 @@ Do not put `id` inside `fields` on update: the request fails. Fields you leave o
 It returns record ids by type, at most 20 matches per value across the types searched. When you may hit that limit, search one type at a time. Phone extensions are ignored. It does not search deals: find the contact or company, then its deals.
 
 Use it before creating a contact or company, and when the person asks "do we already have this client". The phones and e-mails sit in the `fm` field, and a list cannot be filtered or sorted by it (see `crm-fields`).
+
+"Find all duplicates" is a different job: the method checks the values you give it and never scans the portal, and it matches phone and e-mail only, not names. Say so, then offer a bounded check: read a stated set of records with their phones and e-mails, search those values 20 at a time, and report each value held by two or more records, with how many records you covered. The portal's own duplicate search on screen scans everything.
+
+Merging is `crm.entity.mergeBatch`: records of one type, the first id stays and the others are deleted, and the API cannot undo it. Merge only on a clear request, one group at a time, after showing which record stays (`operating`). When values conflict it answers with a conflict status and a person finishes the merge on screen.
 
 ## Lead conversion
 

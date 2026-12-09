@@ -51,13 +51,13 @@ A key figure: label, value, optional sub-line.
 <h2 class="oia-sr">Three figures: 30 open deals worth 184,000 USD, 7 of them overdue.</h2>
 <div class="oia-grid oia-cols-3">
 <div class="oia-metric"><div class="oia-metric-label">Open deals</div><div class="oia-metric-value">30</div><div class="oia-metric-sub">in 2 pipelines</div></div>
-<div class="oia-metric"><div class="oia-metric-label">Amount, USD</div><div class="oia-metric-value">184,000</div><div class="oia-metric-sub"><span class="oia-badge oia-ok">+12%</span> on last week</div></div>
+<div class="oia-metric"><div class="oia-metric-label">Amount, USD</div><div class="oia-metric-value">184,000</div><div class="oia-metric-sub"><span class="oia-badge oia-muted">+12%</span> on last week</div></div>
 <div class="oia-metric"><div class="oia-metric-label">Overdue</div><div class="oia-metric-value">7</div><div class="oia-metric-sub">of 30</div></div>
 </div>
 </div>
 ```
 
-Fill: the label names what was counted and the unit or currency; the value is one number with thousands separators. Never add amounts of different currencies: one metric per currency. The sub-line is optional: a share, a comparison you computed from data you read, or a badge. Two to four metrics in a grid.
+Fill: the label names what was counted and the unit or currency; the value is one number with thousands separators; past 9 characters, write it in thousands or millions and say so in the label ("Amount, MYR million"). Never add amounts of different currencies: one metric per currency. The sub-line is optional: the base of a count ("of 30"), a comparison you computed from data you read, or a badge; a difference badge is oia-muted, because a rise is not always good. Two to four metrics in a grid.
 
 ### Bar
 
@@ -95,7 +95,7 @@ One record or item per line: a leading mark, a title with an optional sub-line, 
 </div>
 ```
 
-Fill: the lead is optional: a dot, an avatar or an icon. Put the title and the sub-line each in their own div; long text ends in an ellipsis instead of wrapping. The end holds an amount with its currency, a date or time, a badge, or two of them stacked. Rows draw a hairline between them; put them in a card or straight in the kit.
+Fill: the lead is optional: a dot, an avatar or an icon. Put the title and the sub-line each in their own div; long text wraps, so nothing is hidden; only a badge ends in an ellipsis. Rows that repeat (the same title on the same record) become one row with an oia-muted badge such as "x16" after the title. The end holds an amount with its currency, a date or time, a badge, or two of them stacked. Rows draw a hairline between them; put them in a card or straight in the kit.
 
 ### Card and fields
 

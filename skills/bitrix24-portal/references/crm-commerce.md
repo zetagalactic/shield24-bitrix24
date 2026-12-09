@@ -38,6 +38,8 @@ Take the code of an SPA from `SYMBOL_CODE_SHORT` in `crm.enum.ownertype` instead
 
 A row has no currency of its own: all prices are in the record's `currencyId`. Rows of a record the person may not open cannot be read or changed.
 
+Rows are read one record at a time. "Sales by product" or "which deals hold product X" over many deals is one call per deal: narrow the deals first (period, stage group), and say how many deals the figure covers.
+
 ## Change the rows
 
 | Need | Method | What it does |
@@ -74,7 +76,7 @@ An estimate (`entityTypeId: 7`, on screen **Estimates** under CRM, **Sales**) is
 
 ## Invoices
 
-Invoices (`entityTypeId: 31`, on screen **Invoices** under CRM, **Sales**) are read and written with the item methods. Their field set is fixed, and their type settings cannot be read over REST. Their stages follow the invoice pipeline (`crm-pipelines`). An invoice is linked to its deal through `parentId2` and to its estimate through `parentId7`, holding the deal or estimate id; the client is in `companyId` and `contactIds`.
+Invoices (`entityTypeId: 31`, on screen **Invoices** under CRM, **Sales**) are read and written with the item methods. Their field set is fixed, and their type settings cannot be read over REST. Their stages follow the invoice pipeline (`crm-pipelines`). For "unpaid invoices", take the stage groups from `SEMANTICS` of the invoice stage directory: the docs list no stage group field on an invoice, only `stageId`. An invoice is linked to its deal through `parentId2` and to its estimate through `parentId7`, holding the deal or estimate id; the client is in `companyId` and `contactIds`.
 
 Old invoices have `entityTypeId` 5. The item methods refuse them with `ENTITY_TYPE_NOT_SUPPORTED`, and the product row methods refuse them too (the list with an access error). The older `crm.invoice.list` reads them, unless the portal has switched old invoices to export-only mode, in which case it refuses. The docs advise type 31 for all new work, so never create an old-type invoice.
 

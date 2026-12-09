@@ -58,14 +58,28 @@ Placements need an app and a finished install.
 
 Keep the code of an automation rule the same across versions: workflows find the rule by its code, and a new code breaks them.
 
+## A sync or reporting export, end to end
+
+The commonest integration: copy deals and their stage history to a warehouse, and keep the copy current.
+
+1. **Whose eyes.** The export sees only what its user may see, so its totals differ by user (`people-rights`). Run it as a user with rights to every record it must copy, and write that down.
+2. **First load.** Read the deals by id with `start: -1` (`rest-calls`), with a `select` of only the columns you keep. Write each row by its id (insert or replace), so a rerun repeats nothing.
+3. **Stage history.** `crm.stagehistory.list` with `entityTypeId` 2 returns one row per stage a deal reached: the deal, the stage, its group and the time. The row type says creation (1), a move between open stages (2), the move to a final stage (3) or a pipeline change (5). Days in a stage and conversion come from these rows, never from the deal's stage today. A new move gets a higher row id: keep the last id and ask for the rows above it [not confirmed that old rows never change: reload one deal's rows when they look wrong].
+4. **Keeping current.** On a schedule, read the deals whose `updatedTime` is at or after the start of the last good run, a few minutes earlier to overlap, again by id. Take "now" from the portal: the time object of every answer carries its clock with the portal's offset, and date-times in rows come in that offset. Store them with the offset.
+5. **Deletes.** A list never returns a deleted record. Subscribe to the delete event (`events`), or compare the ids on a schedule.
+6. **Sooner than the schedule.** An event says only that an id changed: let it trigger the same read. Keep the schedule, because an online event can be lost.
+7. **Pace and proof.** One series of requests, with a pause, and a growing delay on a limit error (`rest-calls`). After a run, compare your row count with the `total` of one counted call and report a difference.
+
+For reports on large data without code, the docs point to BI Builder. Definitions for the reports: [Analysing CRM data](crm-analysis.md).
+
 ## What survives uninstall
 
 | Always deleted | Kept | Deleted only when the administrator chooses to clean up (always for a local app) |
 | --- | --- | --- |
-| Event subscriptions, placements, custom field types, automation rules and workflow actions, chatbots, Open Channel connectors, message providers, telephony lines; a system user is deactivated | Custom fields and their values, CRM activity types, smart processes | App storage, app settings; user settings of the user who uninstalls |
+| Event subscriptions, placements, custom field types, automation rules and workflow actions, chatbots, Open Channel connectors, message providers, telephony lines; a system user is deactivated | Custom fields and their values, CRM activity types, smart processes | App storage, app settings, payment systems and delivery services the app added; user settings of the user who uninstalls |
 
 - A field of the app's own type (`userfieldtype.add`) stays with its values, but the card no longer shows it: reads skip the value, and an update answers true without saving it.
-- Whether lists and their items stay after uninstall is [not confirmed]: the docs do not list them. Check by uninstalling on a test portal.
+- Whether lists and their items stay after uninstall is [not confirmed]: the docs still do not list them (read again 2026-12-09). Check by uninstalling on a test portal.
 - An uninstall cannot be undone. A reinstalled app must create its subscriptions, placements and other registrations again.
 
 ## Checks before you build

@@ -5,7 +5,7 @@
 Paste the core kit from [Drawing answers as inline visuals](visuals.md), then this add-on, in one style block per visual.
 
 ```css
-.oia-people{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.oia-people>.oia-card{padding:10px 12px}.oia-people .oia-row{padding:0}.oia-people + .oia-note{margin-top:8px}.oia-dept{margin-left:calc(var(--d,0) * 20px)}.oia-dept .oia-avatar{width:24px;height:24px;font-size:11px}.oia-dept>.oia-row-main:first-child{margin-left:34px}
+.oia-people{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}.oia-people>.oia-card{padding:10px 12px}.oia-people .oia-row{padding:0}.oia-people + .oia-note{margin-top:8px}.oia-score{display:grid;grid-template-columns:minmax(0,3fr) repeat(var(--n,2),minmax(0,2fr));font-variant-numeric:tabular-nums}.oia-score>*{display:contents}.oia-score>*>*{min-width:0;padding:7px 0 7px 10px;border-bottom:.5px solid var(--oia-line);text-align:right;overflow-wrap:anywhere}.oia-score>*>:first-child{padding-left:0;text-align:left}.oia-score>:first-child>*{font-size:12px;color:var(--oia-fg2)}.oia-score>.oia-sum>*{border:0;font-weight:500}.oia-dept{margin-left:calc(var(--d,0) * 20px)}.oia-dept .oia-avatar{width:24px;height:24px;font-size:11px}.oia-dept>.oia-row-main:first-child{margin-left:34px}
 ```
 
 ### Org tree

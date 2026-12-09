@@ -56,6 +56,7 @@ The camel-case name is derived from the original one. When you store custom fiel
 | `companyId` | `COMPANY_ID` | `crm_company` | read and write | Identifier of the company linked to the item |
 | `sourceId` | `SOURCE_ID` | `crm_status` | read and write | String identifier of the source type |
 | `closedate` | `CLOSEDATE` | `date` | read and write | Completion date of the item |
+| `probability` | `PROBABILITY` | `integer` | read and write | Probability, % |
 | `opened` | `OPENED` | `boolean` | read and write | Whether the item is available to all employees. Y - to everyone, N - only to the responsible user, their supervisors, and observers |
 | `observers` | `OBSERVERS` | `user` | read and write | List of identifiers of the users who are observers |
 | `createdTime` | `CREATED_TIME` | `datetime` | read only | Date and time when the item was created |
@@ -64,13 +65,20 @@ The camel-case name is derived from the original one. When you store custom fiel
 
 Do not write a "read only" field: sending `id` inside `fields` even makes an update fail. A "response only" field comes in answers, is not in `crm.item.fields` and cannot be written.
 
+How to read four of them:
+
+- `closedate` on an open deal is the planned close date, and it can lie in the past. On a won deal it held the day of the win on the portal checked, but people can edit it (`crm-analysis`). It is a date, yet it comes back with a time part.
+- `probability` is a percentage kept on the deal and is often empty. Never derive one from the stage, and say how many deals have none before you weight amounts with it.
+- `opportunity` 0 usually means nobody entered an amount, not a deal worth nothing: on the portal checked, 14 of 20 open deals had 0. Count such deals apart, and leave them out of an average.
+- `lastActivityTime` is never empty: with no activity it holds the creation time.
+
 ## Value formats
 
 | Type | Write | Watch out |
 | --- | --- | --- |
 | Boolean (`Y` or `N`) | `Y` or `N` | To filter by a custom boolean field, pass 1 or 0: `Y` and `N` do not work in a filter |
-| `date` | YYYY-MM-DD | |
-| `datetime` | YYYY-MM-DDThh:mm:ss with the offset, such as 2026-11-28T14:05:00+01:00 | The screen shows each person's own time zone, while the API stores times by the server's settings. Send the offset when you know it. When you do not, ask, or for a to-do deadline leave it out so the calling person's time zone applies (`crm-activities`). For a date range in a filter, state the time zone you assumed |
+| `date` | YYYY-MM-DD | The item methods answer it as a full date-time: compare the date part only |
+| `datetime` | YYYY-MM-DDThh:mm:ss with the offset, such as 2026-11-28T14:05:00+01:00 | The screen shows each person's own time zone. The API answers with the portal's offset, which can differ from the person's: convert before you name a time or cut a day. Send the offset when you know it. When you do not, ask, or for a to-do deadline leave it out so the calling person's time zone applies (`crm-activities`). For a date range in a filter, state the time zone you assumed |
 | `user` | A user id | Find it by the person's name first |
 | `crm_status` | The value's code, `STATUS_ID`, never its title | Codes come from `crm.status.list` |
 | A multiple field | A list | Send the whole list: read it first and keep what stays. Phones and e-mails in `fm` work differently, see below |
@@ -104,7 +112,7 @@ Rules that prevent silent failures:
 - A `typeId` outside `PHONE`, `EMAIL`, `WEB`, `IM` and `LINK` is stored as it is, unchecked, and shows up as an entry of unknown type. Delete it by its id with an empty value.
 - A string instead of a list creates the record with no phones or e-mails, and no error.
 - The answer's `phone` and `email` give only the first phone and e-mail. To read all of them, read `fm`.
-- `fm` can be asked for in `select` by name, but a list cannot be filtered or sorted by it. To find a record by phone or e-mail, use the duplicate search in `crm-records`.
+- To read `fm` in a list, leave `select` out: the docs say it arrives only then, or when everything is selected. A list cannot be filtered or sorted by it. To find a record by phone or e-mail, use the duplicate search in `crm-records`.
 
 | Field | Upper-case name (`crm.item.fields`) | Type | Access | Description |
 | --- | --- | --- | --- | --- |

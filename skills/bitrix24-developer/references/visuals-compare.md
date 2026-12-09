@@ -5,7 +5,7 @@
 Paste the core kit from [Drawing answers as inline visuals](visuals.md), then this add-on, in one style block per visual.
 
 ```css
-.oia-stages{display:flex;flex-wrap:wrap;gap:4px}.oia-stages>.oia-metric{flex:1 1 104px;padding:8px 10px}.oia-funnel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:6px 10px;align-items:center}.oia-funnel>*,.oia-lane .oia-card>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oia-funnel>:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}.oia-fun{display:flex;justify-content:center;height:22px}.oia-lane{padding:8px;border-radius:12px;background:var(--oia-soft)}.oia-lane .oia-card{padding:8px 10px;border-radius:8px;font-weight:500}.oia-lane .oia-badge{margin-left:auto}.oia-wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.oia-card>.oia-section{margin:12px 0 4px}.oia-won{background:color-mix(in srgb,var(--oia-ok) 14%,transparent)}.oia-lost{background:color-mix(in srgb,var(--oia-bad) 14%,transparent)}.oia-card-head>.oia-badge{margin-left:auto}.oia-row>i{flex:none;font-size:18px;color:var(--oia-fg2)}
+.oia-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}.oia-stages>.oia-metric{padding:8px 10px}.oia-funnel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:6px 10px;align-items:center}.oia-funnel>*,.oia-lane .oia-card>*{min-width:0;overflow-wrap:anywhere}.oia-funnel>:nth-child(3n){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.oia-fun{height:22px}.oia-lane{padding:8px;border-radius:12px;background:var(--oia-soft)}.oia-lane .oia-card{padding:8px 10px;border-radius:8px;font-weight:500}.oia-lane .oia-badge{flex:none;margin-left:auto}.oia-wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.oia-card>.oia-section{margin:12px 0 4px}.oia-won{background:color-mix(in srgb,var(--oia-ok) 8%,transparent)}.oia-lost{background:color-mix(in srgb,var(--oia-bad) 8%,transparent)}.oia-card-head>.oia-badge{margin-left:auto}.oia-row>i{flex:none;font-size:18px;color:var(--oia-fg2)}
 ```
 
 ### Compare
@@ -21,14 +21,14 @@ Two or three pipelines, periods or people side by side.
 </div>
 ```
 
-Fill: 2 or 3 cards; name the range or scope in each name. More than 3 asked: a Bar list per measure instead. The same measures in the same order in every card, at most 6. Amounts: a measure per currency ("Amount, USD"), never summed. A value not read: "No data". Later cards may add after a value an oia-muted badge with its difference from the first card: absolute ("+3", value minus first), or a percentage, (value minus first) over first, times 100, rounded ("-12%"); when the first is 0, the absolute difference only.
+Fill: 2 or 3 cards; name the range or scope in each name. More than 3 asked: a Bar list per measure instead. The same measures in the same order in every card, at most 6. Amounts: a measure per currency ("Amount, USD"), never summed. A value not read: "No data". Won against lost: give "Won of closed" as a count with its base ("8 of 13"), a percentage only beside it, and count a deal in the period it was closed. Later cards may add after a value an oia-muted badge with its difference from the first card: absolute ("+3", value minus first), or a percentage, (value minus first) over first, times 100, rounded ("-12%"); when the first is 0, the absolute difference only.
 
 ```html
 <div class="oia-kit">
-<h2 class="oia-sr">8 deals won in November, 3 more than October.</h2>
+<h2 class="oia-sr">November: 8 of 13 closed deals won; October: 5 of 9.</h2>
 <div class="oia-grid oia-wide">
-<div class="oia-card"><div class="oia-card-head">October</div><dl class="oia-kv"><dt>Won</dt><dd>5</dd><dt>Amount, USD</dt><dd>38,000</dd></dl></div>
-<div class="oia-card"><div class="oia-card-head">November</div><dl class="oia-kv"><dt>Won</dt><dd>8 <span class="oia-badge oia-muted">+3</span></dd><dt>Amount, USD</dt><dd>51,000 <span class="oia-badge oia-muted">+34%</span></dd></dl></div>
+<div class="oia-card"><div class="oia-card-head">October</div><dl class="oia-kv"><dt>Won of closed</dt><dd>5 of 9</dd><dt>Amount, USD</dt><dd>38,000</dd></dl></div>
+<div class="oia-card"><div class="oia-card-head">November</div><dl class="oia-kv"><dt>Won of closed</dt><dd>8 of 13 <span class="oia-badge oia-muted">+3</span></dd><dt>Amount, USD</dt><dd>51,000 <span class="oia-badge oia-muted">+34%</span></dd></dl></div>
 </div>
 </div>
 ```

@@ -2,7 +2,7 @@
 
 # Events: reacting to changes
 
-An event is Bitrix24's notice that something changed, such as a deal update. It carries the event name and the id of the object, not its data: read the object with its own method afterwards.
+An event is Bitrix24's notice that something changed, such as a deal update. It carries the event name and the id of the object, not its data: read the object with its own method afterwards. By then it may have changed again or be gone: act on what you read, and treat not found as deleted.
 
 ## Three ways to receive events
 
@@ -55,9 +55,9 @@ Treat the token as a secret: never log it, put it in browser code or show it in 
 
 Offline events wait in a queue on the portal until the app reads them. Only an app may use them, and only as an administrator. Subscribe with `event.bind`, `event_type` set to `offline` and no handler.
 
-- The queue keeps the latest state, not the history: a deal changed a thousand times is one record, keyed by `MESSAGE_ID`.
+- The queue keeps the latest state, not the history: a deal changed a thousand times is one record, keyed by `MESSAGE_ID`. A change that arrives while its record is reserved makes a new record, so it is not lost.
 - `event.offline.get` returns up to `limit` records (default 50). By default (`clear` 1) it deletes them at once, so a crash while processing loses them.
-- Safe loop: call it with `clear` 0, which reserves the records and returns a `process_id`; process them; confirm with `event.offline.clear` and the `process_id`; mark failures with `event.offline.error`, and read them later with `error` 1. A reserved set is kept up to 30 days and then deleted, processed or not.
+- Safe loop: call it with `clear` 0, which reserves the records and returns a `process_id`; process them; confirm with `event.offline.clear` and the `process_id`; mark failures with `event.offline.error`, and read them later with `error` 1. Store the `process_id` before you process: after a crash, call it again with `clear` 0 and that `process_id` to get the records not yet confirmed. So a record can reach you twice: make the processing safe to repeat. A reserved set is kept up to 30 days and then deleted, processed or not.
 - Reserving needs the plan feature `rest_offline_extended` in the cloud (`feature.get` with that code), otherwise `WRONG_LICENSE`. Parallel calls get records that do not overlap.
 - `event.offline.list` reads the queue without reserving anything.
 - To avoid polling, subscribe online to `ONOFFLINEEVENT`: it carries no data and only says that records are waiting.

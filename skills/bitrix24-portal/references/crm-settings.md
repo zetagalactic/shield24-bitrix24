@@ -45,6 +45,7 @@ A currency is identified by a three-letter code such as USD, in `CURRENCY`. `BAS
 
 What to know before using or changing them:
 
+- For a total over records in several currencies, give one total per currency. Convert only when asked, into the base currency, and show the per-currency totals next to it.
 - Rates are never updated automatically; they change only when someone sets them, so they can be old. Never present a converted amount as exact: say which rate you used and the currency's `DATE_UPDATE`, which can be empty.
 - A record created without a currency gets the base currency.
 - Changing `currencyId` through the API does not convert the amount or the product prices: 1000 stays 1000. Send the new amount and prices yourself, and confirm them.

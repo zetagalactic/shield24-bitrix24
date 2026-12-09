@@ -50,7 +50,7 @@ Read the settings with `crm.type.get` or `crm.type.getByEntityTypeId` (`Y` or `N
 
 An SPA can be linked to leads, deals, other SPAs and the other CRM types, as configured on the type. On an item, each link is a field named `parentId<entityTypeId>`: a link to a deal is `parentId2`, a link to the SPA with `entityTypeId` 177 is `parentId177`. These fields appear only for the relations set up on the portal, so look for them in `crm.item.fields`. With `isClientEnabled`, the item carries one company and several contacts, written as for a deal (`crm-records`).
 
-Stages and pipelines of an SPA work as for deals; their directories are in `crm-pipelines`.
+Stages and pipelines of an SPA work as for deals; their directories are in `crm-pipelines`. One difference for "items per stage" or "open items": the docs list no stage group field on an SPA item, only `stageId`. So take each stage's group from `SEMANTICS` of the stage directory, count the items by `stageId`, and name stages by title. `crm.stagehistory.list` returns the stage moves of SPA items too.
 
 ## Automated solutions
 

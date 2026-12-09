@@ -33,7 +33,7 @@ In a filter, `REAL_STATUS` is this status. `STATUS` in a filter is a sorting sta
 
 `tasks.task.list` takes `filter`, `select`, `order`, `start` and `params`, and returns at most 50 tasks per page with `total`. Requests use upper-case names; the answer uses camel case (`id`, `title`, `status`, `deadline`, `responsibleId`). Always pass `select`: the default set may change.
 
-Filter keys include `RESPONSIBLE_ID`, `CREATED_BY`, `ACCOMPLICE` and `AUDITOR` (singular in the filter, plural as fields), `GROUP_ID`, `REAL_STATUS`, `DEADLINE` and `TITLE`, with the prefixes !, <, <=, > and >=. The person's open tasks with a deadline before 18:00 today, where open means a status below 5 (2, 3 and 4, awaiting control included) [not confirmed: the docs show no comparison on `REAL_STATUS`; compare the count with the list view]. As in the docs example, `select` names `STATUS`, and the status comes back in `status`. Write the time in the person's or the portal's time zone; +01:00 below is only an example:
+Filter keys include `RESPONSIBLE_ID`, `CREATED_BY`, `ACCOMPLICE` and `AUDITOR` (singular in the filter, plural as fields), `GROUP_ID`, `REAL_STATUS`, `DEADLINE` and `TITLE`, with the prefixes !, <, <=, > and >=. Overdue has its own filter value, `STATUS` -1. The example reads the person's open tasks with a deadline before 18:00 today, where open means a status below 5 (2, 3 and 4, awaiting control included; deferred tasks, 6, are left out, so say that) [not confirmed: the docs allow the prefixes on every filter field but show no comparison on `REAL_STATUS`; compare the count with the list view]. As in the docs example, `select` names `STATUS`, and the status comes back in `status`. Write the time in the person's or the portal's time zone; +01:00 below is only an example:
 
 ```json
 {
@@ -44,7 +44,17 @@ Filter keys include `RESPONSIBLE_ID`, `CREATED_BY`, `ACCOMPLICE` and `AUDITOR` (
 }
 ```
 
-The list holds only what the person may see: an administrator sees all tasks, a supervisor also their employees' tasks, others the tasks available to them.
+The list holds only what the person may see: an administrator sees all tasks, a supervisor also their employees' tasks, others the tasks available to them. So a team answer from a person who is not the team's supervisor may miss tasks: say "of the tasks you can see".
+
+| A project lead asks | Filter |
+| --- | --- |
+| The team's overdue tasks | `STATUS` -1 (the docs' overdue value) and `RESPONSIBLE_ID` of each member, one call per person [not confirmed: whether `RESPONSIBLE_ID` takes a list of ids]. Resolve the team first (`people-rights`) |
+| Tasks of a project, by deadline | `GROUP_ID` the project's id, `order` by `DEADLINE`; add `REAL_STATUS` with the ! prefix and 5 to leave out completed ones |
+| Tasks I delegated | `CREATED_BY` the person, and `RESPONSIBLE_ID` with the ! prefix and the person; add `STATUS` -1 for the late ones |
+| Tasks without a deadline | The docs show no filter for an empty deadline. Read the open tasks, every page, and keep those whose `deadline` is empty; say how many you read |
+| Checklist progress | `task.checklistitem.getlist` for each task: items done of all items, leaving out the checklist names (see Checklists). One call per task, so name the tasks you read |
+
+Group and count from every page (`total` is the count of matches); a figure from one page says so (`operating`).
 
 `tasks.task.get` takes `taskId` and `select`. `UF_CRM_TASK`, `UF_TASK_WEBDAV_FILES` and `UF_MAIL_MESSAGE` come back only when named in `select`. The answer holds `chatId`, the task chat.
 
@@ -63,7 +73,7 @@ Change a status with its own method, each taking `taskId`:
 | `tasks.task.start` | In progress |
 | `tasks.task.pause` | Back to waiting |
 | `tasks.task.defer` | Deferred |
-| `tasks.task.complete` | Completed (5). With completion control on, it goes to awaiting control (4) instead, and the creator then accepts it (5) or returns it. Read the status back [not confirmed: which cases skip control, such as a creator who is also the assignee] |
+| `tasks.task.complete` | Completed (5) when completion control is off, the creator is also the assignee, or the creator calls it. Otherwise awaiting control (4), and the creator then accepts it (5) or returns it. A task already at 4 is completed only by the creator, an administrator or a supervisor. Read the status back |
 | `tasks.task.renew` | Back to work after completion |
 | `tasks.task.approve`, `tasks.task.disapprove` | The creator or an administrator accepts the result or returns it for revision |
 

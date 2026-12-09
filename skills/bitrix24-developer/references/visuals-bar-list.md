@@ -5,27 +5,29 @@
 Paste the core kit from [Drawing answers as inline visuals](visuals.md), then this add-on, in one style block per visual.
 
 ```css
-.oia-split{display:flex;gap:2px;height:8px;margin-top:8px}.oia-done{color:var(--oia-fg2)}.oia-done .oia-row-lead{color:var(--oia-ok)}.oia-in{--c:var(--oia-s1)}.oia-out{--c:var(--oia-s5)}.oia-row + .oia-note{margin-top:8px}
+.oia-split{display:flex;gap:2px;height:8px;margin-top:8px}.oia-done{color:var(--oia-fg2)}.oia-done .oia-row-lead{color:var(--oia-ok)}.oia-in{--c:var(--oia-s1)}.oia-out{--c:var(--oia-s5)}.oia-row + .oia-note,.oia-split + .oia-note{margin-top:8px}
 ```
 
 ### Bar list
 
-A count per group: to-dos per person, deals per pipeline, calls per day.
+A count per group: to-dos per person, deals per pipeline, calls per day, days in each stage.
 
 ```html
 <div class="oia-kit">
 <h2 class="oia-sr">{summary with the largest group}</h2>
-<div class="oia-row"><span class="oia-row-lead"><span class="oia-dot" style="--c:{stage colour}"></span></span><div class="oia-row-main"><div>{group}</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:{stage colour};--w:{width}%"></div></div><div class="oia-row-sub">{amounts}</div></div><div class="oia-row-end">{count}</div></div>
+<div class="oia-row"><span class="oia-row-lead"><span class="oia-dot" style="--c:{stage colour}"></span></span><div class="oia-row-main"><div>{group}</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:{stage colour};--w:{width}%"></div></div><div class="oia-row-sub">{base or amounts}</div></div><div class="oia-row-end">{count}</div></div>
 <div class="oia-note">Showing {rows shown} of {group total} {unit}.</div>
 </div>
 ```
 
-Fill: at most 8 rows. People and other groups: largest first, the top 8. Stages: the first 8 in portal order. Past 8, add the note; {unit}: "people", "stages" or "pipelines". Width: the count over the largest count shown, times 100, rounded. Lead: for a stage, the dot with the stage's colour, as above; for a person, an oia-avatar with initials and aria-hidden="true" instead; else leave the lead out. Bar colour: the stage's colour, else var(--oia-s5). No groups: oia-empty "None". {amounts}: the amount per currency ("41,000 USD, 2,000 EUR"), never summed; none: drop that div.
+Fill: at most 8 rows. People and other groups: largest first, the top 8. Stages: the first 8 in portal order. Past 8, add the note; {unit}: "people", "stages" or "pipelines". Width: the count over the largest count shown, times 100, rounded. Lead: for a stage, the dot with the stage's colour, as above; for a person, an oia-avatar with initials and aria-hidden="true" instead; else leave the lead out. Bar colour: the stage's colour, else var(--oia-s5). No groups: oia-empty "None". {base or amounts}: the base of the count ("of 14 open to-dos"), or the amount per currency ("41,000 USD, 2,000 EUR"), never summed; none: drop that div.
+- People: always give the base, and write no rank number and no best or worst. Several measures, or a team row: draw a Scorecard instead.
+- Stage ageing: one row per open stage in portal order. {count} is "{n} days": the median of the whole days since `movedTime` over the deals now in the stage; the width is that median over the largest. The sub-line is its base ("9 deals, longest 41 days"). Say once that the days run from the last stage change.
 
 ```html
 <div class="oia-kit">
 <h2 class="oia-sr">Overdue to-dos per person, Mira Kent has 6.</h2>
-<div class="oia-row"><span class="oia-row-lead"><span class="oia-avatar" aria-hidden="true">MK</span></span><div class="oia-row-main"><div>Mira Kent</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:100%"></div></div></div><div class="oia-row-end">6</div></div>
-<div class="oia-row"><span class="oia-row-lead"><span class="oia-avatar" aria-hidden="true">JD</span></span><div class="oia-row-main"><div>Jamie Doe</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:33%"></div></div></div><div class="oia-row-end">2</div></div>
+<div class="oia-row"><span class="oia-row-lead"><span class="oia-avatar" aria-hidden="true">MK</span></span><div class="oia-row-main"><div>Mira Kent</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:100%"></div></div><div class="oia-row-sub">of 14 open to-dos</div></div><div class="oia-row-end">6</div></div>
+<div class="oia-row"><span class="oia-row-lead"><span class="oia-avatar" aria-hidden="true">JD</span></span><div class="oia-row-main"><div>Jamie Doe</div><div class="oia-bar"><div class="oia-bar-fill" style="--c:var(--oia-s5);--w:33%"></div></div><div class="oia-row-sub">of 9 open to-dos</div></div><div class="oia-row-end">2</div></div>
 </div>
 ```

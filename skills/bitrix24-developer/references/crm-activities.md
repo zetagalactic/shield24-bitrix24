@@ -75,7 +75,7 @@ The person's open activities due by the end of today, overdue first:
 }
 ```
 
-Use the person's own time zone for "today" and "yesterday", and state the range you used.
+Use the person's own time zone for "today" and "yesterday", and state the range you used. Times come back in the portal's offset, which can differ: convert before you name a time.
 
 ## Answering everyday questions
 
@@ -89,17 +89,22 @@ Use the person's own time zone for "today" and "yesterday", and state the range 
 | Overdue follow-ups | "Follow-up" is the person's word, not a field. Read it as open activities of any type (to-dos, calls, meetings, e-mails) past their deadline: `COMPLETED` `N`, `DEADLINE` before now, `RESPONSIBLE_ID` the person, or for a team the @ prefix and the team's user ids. Say this reading when you plan or ask |
 | My team's overdue to-dos | `PROVIDER_ID` `CRM_TODO`, `COMPLETED` `N`, `DEADLINE` before now, `RESPONSIBLE_ID` with the @ prefix and the team's user ids. Resolve the team first, see below |
 | In REST 3.0 | The same questions with `isCompleted` false, `deadlineTime`, `assignedById` (with `in` for a team), `createdTime`, `providerId` (`CRM_EMAIL` for an e-mail, `VOXIMPLANT_CALL` for a call, `CRM_TODO` for a to-do) and direction incoming or outgoing |
-| Deals with no activity for 14 days | Not an activity filter: read the deals' `lastActivityTime` and keep those older than 14 days |
+| Deals with no activity for 14 days | Not an activity search: filter the open deals by `lastActivityTime` before the date 14 days ago. The field is never empty: a deal nothing happened on holds its creation time there |
+| Deals with no next step | Another question: open deals with no open activity. Read the open activities (`COMPLETED` `N`) bound to those deals and keep the deals that have none. A deal touched yesterday can still have nothing planned (`crm-analysis`) |
 
 The due and overdue filters do not exclude incoming calls and e-mails: an open one with a deadline in the range is counted. Say so, or narrow by type when the person means their own planned work.
 
 **Replies.** First list the person's outgoing e-mails: `TYPE_ID` 4, `DIRECTION` 2, `RESPONSIBLE_ID` the person, created yesterday. For each one, look for an incoming e-mail (`TYPE_ID` 4, `DIRECTION` 1) on the same record, using `BINDINGS`, created after the outgoing one. Report each sent e-mail as replied or not. The /rest/ fields show no e-mail thread, so a reply on an unlinked record is not found this way: say so.
 
-**The team.** A search for users by name, job title or department does not tell who reports to whom. Ask the person for the colleagues' names or their department, look those up, leave out inactive users, and show the list you used before you count. When you ask for the team, say in the same message what you will count, such as "open activities of any type whose deadline has passed".
+**The team.** A search for users by name, job title or department does not tell who reports to whom. Ask the person for the colleagues' names or their department (`people-rights` shows how to read its members), look those up, leave out inactive users, and show the list you used before you count. When you ask for the team, say in the same message what you will count, such as "open activities of any type whose deadline has passed".
 
 **Owner and bindings.** A filter on `OWNER_TYPE_ID` and `OWNER_ID` finds the activities owned by that record. An activity owned by the deal's contact and also linked to the deal may not match the owner filter, so use `BINDINGS` when the question is everything about a record.
 
-**Missed calls.** A call is `TYPE_ID` 2; an incoming one has `DIRECTION` 1. The /rest/ activity fields have no call outcome, so they cannot tell a missed call from an answered one [not confirmed: whether a missed call leaves an open activity; check a call the person knows was missed]. REST 3.0 returns an outcome, missed among its values, only from the call methods of one record, and that field cannot be filtered.
+**Missed calls.** A call is `TYPE_ID` 2; an incoming one has `DIRECTION` 1. Open does not mean missed, and completed does not mean answered. `crm.activity.fields` lists two result fields for activity statistics, one with a missed value and one saying answered or unanswered [not confirmed: that telephony fills them; read them on a call the person knows was missed]. Until that is checked, give the incoming calls and how many are still open, and say the list does not show which were missed. The telephony call log (`voximplant.statistic.get`, telephony scope, for people allowed to view call statistics) holds a result code for each call, and code 304 is a missed call. REST 3.0 returns an outcome, missed among its values, only from the call methods of one record, and that field cannot be filtered.
+
+**Naming the record.** A row carries `OWNER_TYPE_ID` and `OWNER_ID`, never the record's title. Read the titles before you show a list; an id is not a name. A subject can hold a phone number: show it only when the answer needs it.
+
+**Repeats.** One record can hold many identical open to-dos (16 "Call back" to-dos on one lead on a checked portal). Group the rows with the same subject on the same record into one line with a count, and give both figures: activities and records.
 
 **SMS and open line chats.** They are activities too, but the /rest/ pages read for this topic do not show how to tell them apart from other provider activities [not confirmed: read `PROVIDER_ID` and `TYPE_ID` of a known SMS and a known chat on the portal, then filter by those values].
 

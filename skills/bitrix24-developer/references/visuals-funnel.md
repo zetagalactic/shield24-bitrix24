@@ -5,12 +5,12 @@
 Paste the core kit from [Drawing answers as inline visuals](visuals.md), then this add-on, in one style block per visual.
 
 ```css
-.oia-stages{display:flex;flex-wrap:wrap;gap:4px}.oia-stages>.oia-metric{flex:1 1 104px;padding:8px 10px}.oia-funnel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:6px 10px;align-items:center}.oia-funnel>*,.oia-lane .oia-card>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oia-funnel>:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}.oia-fun{display:flex;justify-content:center;height:22px}.oia-lane{padding:8px;border-radius:12px;background:var(--oia-soft)}.oia-lane .oia-card{padding:8px 10px;border-radius:8px;font-weight:500}.oia-lane .oia-badge{margin-left:auto}.oia-wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.oia-card>.oia-section{margin:12px 0 4px}.oia-won{background:color-mix(in srgb,var(--oia-ok) 14%,transparent)}.oia-lost{background:color-mix(in srgb,var(--oia-bad) 14%,transparent)}.oia-card-head>.oia-badge{margin-left:auto}.oia-row>i{flex:none;font-size:18px;color:var(--oia-fg2)}
+.oia-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}.oia-stages>.oia-metric{padding:8px 10px}.oia-funnel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:6px 10px;align-items:center}.oia-funnel>*,.oia-lane .oia-card>*{min-width:0;overflow-wrap:anywhere}.oia-funnel>:nth-child(3n){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.oia-fun{height:22px}.oia-lane{padding:8px;border-radius:12px;background:var(--oia-soft)}.oia-lane .oia-card{padding:8px 10px;border-radius:8px;font-weight:500}.oia-lane .oia-badge{flex:none;margin-left:auto}.oia-wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.oia-card>.oia-section{margin:12px 0 4px}.oia-won{background:color-mix(in srgb,var(--oia-ok) 8%,transparent)}.oia-lost{background:color-mix(in srgb,var(--oia-bad) 8%,transparent)}.oia-card-head>.oia-badge{margin-left:auto}.oia-row>i{flex:none;font-size:18px;color:var(--oia-fg2)}
 ```
 
 ### Funnel
 
-Open records of one pipeline by stage, as a narrowing shape with counts and amounts.
+Open records of one pipeline by stage: a bar per stage, with its count and amounts.
 
 ```html
 <div class="oia-kit">
@@ -24,6 +24,8 @@ Open records of one pipeline by stage, as a narrowing shape with counts and amou
 ```
 
 Fill: open stages only (semantics neither S nor F), in portal order, three cells each. At most 10: keep the first 10 in portal order, then the note, where rest count is the records of the cut stages; nothing cut: drop the note. Width: the stage's count over the largest stage count, times 100, rounded, and at least 2 for a count above 0; a count of 0 shows 0 and drops the fill div. Stage colour: the portal's, else var(--oia-s5). One row-sub per currency, never summed; none: drop it. No open records: oia-empty "None" instead of the funnel. Totals asked: a Metric strip above.
+Amounts: when more than half of the open records have an amount of 0, the funnel is by count: drop every amount sub and add the note "By count: {n} of {total} deals have no amount."
+A funnel shows what is open now, not conversion: never call the step from one bar to the next a conversion rate.
 Several pipelines: first a Bar list with one row per pipeline (the row end holds the open count, the row sub-line the amount per currency), then one funnel for the pipeline the person picks.
 
 ```html

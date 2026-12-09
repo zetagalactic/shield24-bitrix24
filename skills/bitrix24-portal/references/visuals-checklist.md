@@ -5,7 +5,7 @@
 Paste the core kit from [Drawing answers as inline visuals](visuals.md), then this add-on, in one style block per visual.
 
 ```css
-.oia-split{display:flex;gap:2px;height:8px;margin-top:8px}.oia-done{color:var(--oia-fg2)}.oia-done .oia-row-lead{color:var(--oia-ok)}.oia-in{--c:var(--oia-s1)}.oia-out{--c:var(--oia-s5)}.oia-row + .oia-note{margin-top:8px}
+.oia-split{display:flex;gap:2px;height:8px;margin-top:8px}.oia-done{color:var(--oia-fg2)}.oia-done .oia-row-lead{color:var(--oia-ok)}.oia-in{--c:var(--oia-s1)}.oia-out{--c:var(--oia-s5)}.oia-row + .oia-note,.oia-split + .oia-note{margin-top:8px}
 ```
 
 ### Checklist

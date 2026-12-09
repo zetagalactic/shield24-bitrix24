@@ -10,7 +10,7 @@ A pipeline is a separate branch of work for one record type, with its own stages
 | --- | --- | --- | --- |
 | Deals | 2 | Yes | `DEAL_STAGE` for the main pipeline, `DEAL_STAGE_<id>` for the others |
 | Leads | 1 | No: one set of stages | `STATUS` |
-| Contacts, companies | 3, 4 | Yes | [not confirmed: the docs read here give them no stage directory; check `crm.status.entity.types`] |
+| Contacts, companies | 3, 4 | Yes | None: they carry `categoryId` but no `stageId` |
 | Estimates | 7 | No | `QUOTE_STATUS` |
 | Invoices | 31 | Yes | `SMART_INVOICE_STAGE_<id>` |
 | Smart processes | from 128 | Yes | `DYNAMIC_<type>_STAGE_<id>`, where type is the SPA's `entityTypeId` |
@@ -37,6 +37,7 @@ In these codes, the id part is the pipeline id. Asking for the pipelines of lead
 | `CATEGORY_ID` | The pipeline id; empty for stages outside pipelines |
 | `SEMANTICS` | S for a successful stage, F for a failed one, empty for stages in progress |
 | `EXTRA` | More stage data. Its own `SEMANTICS` holds the group of every stage, including stages in progress: process, success, failure or apology |
+| COLOR | The stage colour on the Kanban, a hex code. Use it when you draw stages |
 | `SYSTEM` | Y for a system value, N for a custom one |
 
 Each pipeline has its own stages. Two pipelines can have stages with the same title, but never the same `STATUS_ID`: keep a stage together with its pipeline id.
@@ -54,24 +55,49 @@ Stage titles in a request are the portal's titles, possibly renamed and in anoth
 
 ## Won, lost and in progress
 
-A deal's stage group is in `stageSemanticId`: P in progress, S successful (won), F unsuccessful (lost). The deal itself also answers `isWon`, `isLose` and `closed`.
+A deal's stage group is in `stageSemanticId`: P in progress (open), S successful (won), F unsuccessful (lost). `crm.item.list` filters on it, so the open, won or lost deals of every pipeline come from one filter, without stage ids. Leads carry it too.
 
 | Field | Upper-case name (`crm.item.fields`) | Type | Access | Description |
 | --- | --- | --- | --- | --- |
 | `stageId` | `STAGE_ID` | `crm_status` | read and write | String identifier of the item's stage |
 | `categoryId` | `CATEGORY_ID` | `crm_category` | read and write | Identifier of the item's funnel |
 | `stageSemanticId` | `STAGE_SEMANTIC_ID` | `string` | read only | Group of the stage. Possible values: - P - in progress - S - successful - F - unsuccessful |
-| `isWon` | - | `boolean` | response only | Whether the deal is won |
-| `isLose` | - | `boolean` | response only | Whether the deal is lost |
 | `closed` | `CLOSED` | `boolean` | read only | Whether the deal is closed |
 | `movedTime` | `MOVED_TIME` | `datetime` | read only | Date and time of the last stage change |
+| `closedate` | `CLOSEDATE` | `date` | read and write | Completion date of the item |
+| `isWon` | - | `boolean` | response only | Whether the deal is won |
+| `isLose` | - | `boolean` | response only | Whether the deal is lost |
 | `previousStageId` | `PREVIOUS_STAGE_ID` | `crm_status` | read only | String identifier of the previous stage |
 
-For "won this month" or "lost deals", filter by the stage ids of the S or F stages of each pipeline the person means, not by titles such as "Won", which a portal may rename.
+- Every pipeline has its own won stage and its own lost stages, and there can be several lost stages. So there is one stage list per pipeline, never one "lost" id for the portal. Filter by the group. Use stage ids only when the person means one stage, take them per pipeline (`SEMANTICS` S or F), and never match titles such as "Won", which a portal may rename.
+- "Won this month" also needs a date: the group S and `movedTime` inside the month. `movedTime` is the last stage change, so on a won deal it is the day it was won. `closedate` held the same day on the won deals of the portal checked, but people can edit it, and on an open deal it is the planned close date.
+- "Lost deals" with no period means every lost deal ever: ask for the period, or state the one you used.
+
+The definitions of open, stuck, win rate and conversion, and which date answers which question, are in [Analysing CRM data](crm-analysis.md).
+
+## Stage history
+
+`movedTime` and `previousStageId` hold only the last move. `crm.stagehistory.list` returns every move of leads, deals, invoices and smart process items: pass `entityTypeId`, and filter by `OWNER_ID` for one record.
+
+```json
+{ "entityTypeId": 2, "order": { "ID": "ASC" }, "filter": { "OWNER_ID": 21 } }
+```
+
+| Field | Meaning |
+| --- | --- |
+| `TYPE_ID` | 1 the record was created, 2 it moved to a stage in progress, 3 it moved to a final stage (won or lost), 5 its pipeline changed |
+| `OWNER_ID` | The record id |
+| `CREATED_TIME` | When the record reached that stage |
+| `STAGE_ID`, `STAGE_SEMANTIC_ID`, `CATEGORY_ID` | The stage reached, its group (P, S or F) and its pipeline. A lead has no pipeline; its stage is in `STATUS_ID`, and the name of its group field also says STATUS in place of STAGE |
+
+- Days in a stage: from one row's `CREATED_TIME` to the next row's; the last row runs until now. Name stages by title (`NAME`), never by id.
+- The day a deal was won or lost is its latest row with `TYPE_ID` 3. A row with a stage earlier in the pipeline than the one before it is a move backwards.
+- The filter takes the same comparison prefixes as the lists, so a period on `CREATED_TIME` reads the moves of many records. It comes in pages with a total.
+- The docs page names no rights check per record [not confirmed: whether rows of records the person may not read are left out; compare with a record they cannot open].
 
 ## Lead statuses
 
-Leads have one set of stages, the `STATUS` directory, often called lead statuses. A lead's stage is `stageId` in the item methods; the older lead methods call it `STATUS_ID`. A lead leaves the funnel when the person completes it: a qualified lead is converted into a deal, contact or company, and an unqualified one goes to the junk lead stage (`crm-records`). In Simple CRM there are no leads.
+Leads have one set of stages, the `STATUS` directory, often called lead statuses. A lead's stage is `stageId` in the item methods; the older lead methods call it `STATUS_ID`. Leads carry `stageSemanticId` and `movedTime` like deals. A lead leaves the funnel when the person completes it: a qualified lead is converted into a deal, contact or company, and an unqualified one goes to the junk lead stage (`crm-records`). In Simple CRM there are no leads.
 
 ## Moving a record to another stage
 
@@ -92,4 +118,4 @@ Adding, renaming or deleting pipelines and stages is portal setup, not record wo
 
 ## Docs note
 
-Checked 2026-11-28: the docs mark `crm.category.list` and `crm.status.list` deprecated, with development halted in favour of REST 3.0 methods named per record type, such as `crm.deal.category.list` and `crm.deal.category.stage.list` for deals. They keep `crm.category.list` for the pipelines of invoices, which REST 3.0 does not cover yet, and `crm.status.list` for the stages of leads, estimates and invoices. The docs mark `crm.item.list` and `crm.item.update` the same way (`crm-records`). All of them still work, stay allowed, and are what this set teaches.
+Checked 2026-12-09: `crm.stagehistory.list` carries no deprecation mark. The docs mark `crm.category.list` and `crm.status.list` deprecated, with development halted in favour of REST 3.0 methods named per record type, such as `crm.deal.category.list` and `crm.deal.category.stage.list` for deals. They keep `crm.category.list` for the pipelines of invoices, which REST 3.0 does not cover yet, and `crm.status.list` for the stages of leads, estimates and invoices. The docs mark `crm.item.list` and `crm.item.update` the same way (`crm-records`). All of them still work, stay allowed, and are what this set teaches.

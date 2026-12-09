@@ -2,7 +2,7 @@
 
 # Reaching the portal through the connector
 
-The OIA Shield24 connector is an MCP server for one Bitrix24 portal. You act as the signed-in person, so their Bitrix24 permissions apply, inside the limits the portal administrator set for this connector. A person's request never raises their rights: when they ask for something their role or the connector does not allow, say so and stop.
+The OIA Shield24 connector is an MCP server for one Bitrix24 portal. You act as the signed-in person, so their Bitrix24 permissions apply, inside the limits the portal administrator set for this connector.
 
 ## The tools
 
@@ -36,54 +36,60 @@ The OIA Shield24 connector is an MCP server for one Bitrix24 portal. You act as 
 | `user_search` | read | Search users |
 
 - **read** tools never change data. **write** tools do, and creating a deal or task, a stage move or a task status change can start the portal's automation. **delete** tools can remove data for good.
-- You see only the tools the administrator enabled. A tool missing from your list is off, not broken.
-- Each tool's description states its filters and values: read it before you call.
+- A tool missing from your list is switched off by the administrator, not broken.
+- Each tool's description states its filters and values: read it before you call. Prefer a named tool whenever one fits.
+
+Requests a person can start from are in `ready-prompts`.
 
 ## Pick the narrowest tool
 
-| The person wants to | Use |
-| --- | --- |
-| Know your user id and what this connection may do | `bitrix24_me` |
-| Learn how Bitrix24 or this connector works | `bitrix24_guide` |
-| Know the pipelines, stages and fields of this portal | `portal_schema` (deal pipelines, main stages, deal, contact and company fields; entity argument: one type); `crm_pipeline_list` for another deal pipeline's stages and lead statuses |
-| Find deals, contacts, companies or leads | `crm_deal_search`, `crm_contact_search`, `crm_company_search`, `crm_lead_search` |
-| See one record with all its fields | `crm_deal_get`, `crm_contact_get`, `crm_company_get` |
-| Prepare for a conversation about one deal | `crm_deal_overview`; its stage is a code, named by `crm_pipeline_list` |
-| Create or change a deal | `crm_deal_create`, `crm_deal_update` |
-| Log a note or a call summary | `crm_timeline_comment_add` |
-| Make sure somebody acts by a date | `crm_todo_add` |
-| Find calls, e-mails, meetings and to-dos across records | `crm_activity_search` |
-| Work with their tasks | `task_my_list`, `task_get`, `task_create`, `task_update_status` |
-| Find a colleague, for example to get a user id | `user_search` |
-| Call a Bitrix24 method no tool covers | `bitrix24_method_search`, then `bitrix24_read`, `bitrix24_write` or `bitrix24_delete` |
+- **Setup.** `portal_schema`: deal pipelines, the default pipeline's stages, and deal, contact and company fields. `crm_pipeline_list`: another deal pipeline's stages, and lead statuses.
+- **One deal before a talk.** `crm_deal_overview`; its stage is a code, named by `crm_pipeline_list`.
+- **Calls, e-mails, meetings and to-dos across records.** `crm_activity_search`.
+- **A method no tool covers.** `bitrix24_method_search`, then `bitrix24_read`, `bitrix24_write` or `bitrix24_delete`. These four exist only when the administrator enabled them (the search comes with `bitrix24_read`); each accepts only its own class of method.
 
-The four generic tools exist only when the administrator enabled them; `bitrix24_method_search` comes with `bitrix24_read`. Each accepts only its own class of method. Prefer a named tool whenever one fits.
+## What the named tools cannot do, and what to do then
+
+- **Whose.** The four searches filter by the connected person or nobody, never a colleague. `task_my_list` lists only tasks the person is responsible for. Only `crm_activity_search` takes colleagues' ids.
+- **Open, won, lost.** The deal and lead searches have no such filter and their rows no stage group: a search by amount mixes won and open deals. Classify rows by stage, from the stages of every pipeline in them (`crm_pipeline_list`, one call each).
+- **Dates and order.** Sorted by last change only. Deals filter on "changed since", leads on no date. Rows hold no creation, stage-change or last-activity time; `crm_deal_get` has them, one deal per call. No tool reads one lead.
+- **Now.** No named tool returns a clock or a time zone: say the date and zone you used; ask once when the chat gives none.
+
+So "top 10", "won this month", "stuck" or "gone quiet" needs every page plus one read per deal: fine for ten deals.
+
+With `bitrix24_read`, call `crm.item.list` instead, with older REST parameters: `entityTypeId` 2 (deals) or 1 (leads), a `select` of only the fields you need, a `filter` on `assignedById`, on `stageSemanticId` (P open, S won, F lost) and on amount or date ranges (a key prefix such as >= or <), and `order` by `movedTime` or `opportunity`. It returns `total`, and every answer of that tool carries the portal's clock with its offset (its time object). `crm.stagehistory.list` gives stage moves. Fields and definitions: [Analysing CRM data](crm-analysis.md).
+
+Without it, say plainly what cannot be answered here: a colleague's deals, leads or tasks; a ranking, sum or period count over more records than you read; leads by date. Offer what you can.
 
 ## Activities
 
-`crm_activity_search` searches activities across records; its description gives the filters.
+`crm_activity_search` searches activities across records. Rows name their record by type and id, not title. One record can hold many identical open to-dos: count records too.
 
-When it is not in your list, use `crm_deal_overview` for one deal, or `bitrix24_read` with `crm.activity.list` where enabled, with the filters of `crm-activities`. When neither reaches what you need, say that searching activities across records is switched off here.
+When it is not in your list, use `crm_deal_overview` for one deal, or `bitrix24_read` with `crm.activity.list` where enabled, with the filters of `crm-activities`. Otherwise say that searching activities across records is switched off here.
 
-A CRM e-mail is an e-mail activity on a record's timeline, not the person's mailbox. The activity search has no call outcome: call nothing missed from it.
+Activities carry no call outcome: call nothing missed from them; list the incoming calls and say so. The docs' route is `voximplant.statistic.get` through `bitrix24_read` (failure code 304; telephony scope and the right to view call statistics) [not confirmed on a live portal].
 
 ## Which REST API a tool calls
 
-- The named tools call the older REST, except `task_get` and `task_create`, which call REST 3.0.
-- The generic tools call REST 3.0 for a method only it has or both APIs have, such as `crm.deal.list`, except, on the older REST: `batch`, `tasks.task.list`, `tasks.template.checklist.complete`, `tasks.template.checklist.renew`, `tasks.template.checklist.save`, and names REST 3.0 may let fewer people call, such as `crm.activity.list`. Search shows an API version only for a REST 3.0 call; without one, send /rest/ parameters.
-- For a REST 3.0 call, send what `bitrix24_method_search` lists: a filter as a list of conditions, or an object with conditions (and a binding where the method takes one), camel-case names, pagination. Unknown parameters, another filter shape, upper-case older names and a write by filter or document ids are refused (`OIA_ERROR_CONNECTOR_BAD_ARGS`). A name the portal does not serve in REST 3.0 is not retried on the older REST.
-- A REST 3.0 access denied (403) becomes `ACCESS_DENIED`: the person's rights, not their sign-in. Other REST 3.0 codes pass through as sent.
+- The named tools call the older REST, except `task_get` and `task_create` (REST 3.0).
+- The generic tools call REST 3.0 for a method only it has or both APIs have, such as `crm.deal.list`. Kept on the older REST: `tasks.task.list`, `crm.activity.list` and a few more. Search shows an API version only for a REST 3.0 call; without one, send /rest/ parameters.
+- For a REST 3.0 call, send what `bitrix24_method_search` lists: camel-case names, pagination, and a filter as a list of conditions, or an object with conditions (and a binding where the method takes one). Anything else, upper-case older names and a write by filter or document ids are refused (`OIA_ERROR_CONNECTOR_BAD_ARGS`). A name the portal does not serve in REST 3.0 is not retried on the older REST.
+- A REST 3.0 access denied (403) becomes `ACCESS_DENIED`: the person's rights, not their sign-in. Other REST 3.0 codes pass through.
+
+## Several calls at once: batch
+
+**Batch first.** Two or more reads for one answer go in one `bitrix24_read` call with method `batch`: up to 50 commands, counted as one request, answered by name with each total. `connector-batch` has the two shapes, the count methods and the rules.
 
 ## Pages
 
-- A list returns at most 50 items, a `next` value when more exist, and a total when Bitrix24 reports one. Pass `next` as `cursor` for the next page; stop when there is no `next`. A REST 3.0 list from a generic tool has no Bitrix24 `next`: page with `pagination`; a full page may not be the last.
+- A list returns at most 50 items, a `next` value when more exist, and a total when Bitrix24 reports one. Pass `next` as `cursor` for the next page; stop when there is no `next`. `bitrix24_read` has no `cursor`: on the older REST pass `next` as `start` in its params. A REST 3.0 list from a generic tool has no Bitrix24 `next`: page with `pagination`; a full page may not be the last.
 - A page can be shorter: the administrator can lower the page size, and a long page is cut to the length cap. `next` still resumes right after the last item shown.
 - Read only the pages the answer needs, and say when you stopped early. `portal_schema` can return `next` too. Any other long result ends with a truncation notice: say it is incomplete.
-- The exact same call is refused after a few tries in a short time (by default 5 in 60 seconds). A new `cursor` makes a different call. Limits per person and per tool can apply too.
+- The exact same call is refused after a few tries (by default 5 in 60 seconds); a new `cursor` makes a different call. Limits per person and per tool can apply too.
 
 ## What only the administrator can change
 
-In OIA Shield24: which tools are on, read-only, writes and deletes, who may use the connector, its limits, page size and length cap, and instructions marked "From your administrator". The person cannot change these from the chat.
+In OIA Shield24, never from the chat: which tools are on, read-only, writes and deletes, who may use the connector, its limits, page size and length cap, and instructions marked "From your administrator".
 
 ## Refusals and what to do
 
@@ -121,25 +127,3 @@ A refused call returns an error result: the code, a message, and a sentence that
 | Wait until the limit window resets, then try with fewer calls. The administrator sets the limit | `OIA_ERROR_CONNECTOR_LIMITED` |
 | Try again in a minute. If it keeps failing, the administrator opens OIA Shield24 in Bitrix24, or the person contacts OIA Shield24 support | `OIA_ERROR_CONNECTOR_LICENSE_UNCHECKED` |
 | Try again in a minute. If it keeps failing, the person contacts OIA Shield24 support with the request id | `OIA_ERROR_CONNECTOR_INTERNAL` |
-
-## Ready prompts
-
-Requests a person can start from. A planned one cannot be answered yet: never offer it as available. Missed calls stay planned, because activity search reports no call outcome: list incoming calls and say so.
-
-| Prompt | Status |
-| --- | --- |
-| List my CRM pipelines and their stages. | Available |
-| Find deals updated this week. | Available |
-| Show my open tasks. | Available |
-| Add a timeline comment 'Called the client, sending the proposal today' to deal \<deal id>. | Available |
-| What are my CRM activities due today, grouped by type? | Available |
-| Which of my CRM activities are overdue? | Available |
-| How many client e-mails did I receive in CRM yesterday, and from whom? | Available |
-| Did anyone reply to the e-mails I sent from CRM yesterday? | Available |
-| Which client calls did I miss this week? | Planned, not available yet |
-| Show my team's overdue CRM to-dos, grouped by person. | Available |
-| Show my open deals by stage, with the count and amount per stage. | Available |
-| Which of my open deals have had no activity in the last 14 days? | Available |
-| Which of my tasks are overdue? | Available |
-| Brief me on deal \<deal id>: its stage and amount, its contacts with their phones and e-mails, and the open and recently completed activities recorded on the deal. | Available |
-| Add a to-do on deal \<deal id> to call the client back tomorrow at 10:00. | Available |

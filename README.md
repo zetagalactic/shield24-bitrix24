@@ -2,13 +2,13 @@
 
 # shield24-bitrix24
 
-A Claude plugin that connects Claude to your **Bitrix24** portal through the **OIA Shield24** connector, plus two
+A Claude plugin that connects Claude to your **Bitrix24** portal through the **OIA Shield24** connector, plus three
 skills that teach any agent how Bitrix24 works and how to act inside a portal with care.
 
 > This plugin is published by InfinityBHT, the maker of OIA Shield24. It is not made or endorsed by
 > Bitrix24.
 
-Version 0.2.0.
+Version 0.3.0.
 
 ## What this plugin connects to
 
@@ -52,6 +52,7 @@ see or change anything you could not see or change yourself in Bitrix24.
 | Skill | For |
 |---|---|
 | bitrix24-portal | Everyday work in a portal: CRM records, pipelines, activities, tasks, colleagues. Understand the request, read the portal's setup, plan, confirm before any change, answer in the portal's own labels |
+| bitrix24-sales-insights | Pipeline reviews, forecasts, deals at risk, team activity and follow-ups, 1:1 preparation, weekly digests and data-quality checks, with every number naming its scope, period and completeness |
 | bitrix24-developer | Calling the Bitrix24 REST API with a webhook URL or an OIA Shield24 gateway endpoint, Code Sandbox scripts, events and apps, plus everything in bitrix24-portal |
 
 The skills are plain Markdown in the open Agent Skills layout, so other agents can read them too.
@@ -59,7 +60,21 @@ The skills are plain Markdown in the open Agent Skills layout, so other agents c
 ## Contents
 
 - .mcp.json: the connector address.
-- skills/bitrix24-portal and skills/bitrix24-developer: the two skills, each a SKILL.md with its references.
+- skills/bitrix24-portal, skills/bitrix24-sales-insights and skills/bitrix24-developer: the three skills, each a
+  SKILL.md with its references.
+
+## Privacy and data
+
+- The plugin itself stores nothing and runs no code on your computer: it is one connector address and Markdown files.
+- The connector sends Claude only what a tool call asks for, read from your Bitrix24 portal with your account. OIA Shield24
+  keeps the sign-in it needs to call Bitrix24 for you (encrypted) and the call logs its privacy policy describes.
+- What Claude does with the results is covered by your agreement with Anthropic.
+- Privacy policy: https://oia-shield24.infinitybht.app/legal/privacy. Terms: https://oia-shield24.infinitybht.app/legal/terms.
+
+## Support
+
+Questions and problems: https://github.com/zetagalactic/shield24-bitrix24/issues. For your portal's connector settings,
+ask your Bitrix24 administrator.
 
 ## License
 

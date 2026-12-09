@@ -32,9 +32,20 @@ What to know when reading them:
 - `UF_DEPARTMENT` matches people placed directly in that department, not in its child departments. Walk the tree with `department.get` and `PARENT`.
 - `user.get` ignores unknown filter fields without an error: a misspelt key returns everybody. Check that the count makes sense.
 - `department.get` returns active departments only, and ignores a filter name not written in upper case. Any user may read the structure.
-- For "my team", ask for the colleagues or the department first (`crm-activities`). Use `UF_HEAD` and `PARENT` to resolve the department they name, or to propose a list only when they ask you to work it out, and show the list before you count.
 
 The structure also holds teams, which `department.get` does not return. REST 3.0 has its own structure methods under other names; this set teaches `department.get` at /rest/.
+
+## Resolve "my team"
+
+A supervisor's team is the people of the departments they head, and of the departments below those.
+
+1. `user.current` gives the person's id and their own `UF_DEPARTMENT`.
+2. `department.get` with `UF_HEAD` set to that id returns the departments they head.
+3. `department.get` with `PARENT` set to each of those ids returns the child departments; repeat down the tree.
+4. `user.get` with `UF_DEPARTMENT` (one id or a list of ids) and `ACTIVE` true returns the people. Read every page and leave the person out.
+5. Show the names and ask once whether this is the team. Then count, and say whose records you counted.
+
+When step 2 returns nothing, the person heads no department: ask for the colleagues' names or the department, never assume their own department is their team. On screen a department can have several supervisors and deputies, while `UF_HEAD` names one user [not confirmed: which one when there are several; compare with the Company structure page]. A team in the structure sense is not found this way: ask for its members.
 
 ## What user methods leave out
 
@@ -55,13 +66,15 @@ The structure also holds teams, which `department.get` does not return. REST 3.0
 
 So say what you counted: "14 deals that you can see". When a record the person expects is missing, tell them it may be outside their rights, and who can check (`portal-map`).
 
+What a rep sees of colleagues' records: the help centre says the default Employee role can view, create and edit their own CRM items, so on a portal with untouched roles a rep reads only the records they are responsible for. A "team total" asked by a rep is then their own total, and a supervisor's total covers the level their role gives (own, department, subdepartment, all) [not confirmed: what a changed role allows on this portal; the roles cannot be read through the API, so ask the administrator]. An empty or short list for a colleague is not proof that the colleague has no records: say "none that you can see".
+
 ## CRM roles are set on screen
 
 Administrators and employees allowed to edit CRM settings set roles under CRM, **More**, Settings, **CRM access permissions**. A portal starts with two roles: Administrator and Employee. Roles are assigned to people, departments, teams, groups or projects. [not confirmed: the REST documentation searched for this topic shows no method that reads or changes CRM roles; check its CRM section before telling a developer there is none.] Read the roles on screen, or ask the administrator. Never change a role, and never suggest that the person change one to make a request work.
 
 ## Extranet users
 
-Extranet users are external people with limited access: suppliers, contractors, partners. They have no CRM access, and work in extranet groups and projects, chats, the Feed and their own Drive. Only administrators and members of the same group see them. When an action would show something to an extranet user, such as a task in an extranet group, a chat they are in, or a post to their group, say so before you act. New extranet groups can no longer be created: Bitrix24 now invites outside people as guests of collabs.
+Extranet users are external people with limited access: suppliers, contractors, partners. They have no CRM access [not confirmed: the help page says only that they cannot access private company data; check with an extranet account], and work in extranet groups and projects, chats, the Feed and their own Drive. Only administrators and members of the same group see them. When an action would show something to an extranet user, such as a task in an extranet group, a chat they are in, or a post to their group, say so before you act. New extranet groups can no longer be created: Bitrix24 now invites outside people as guests of collabs.
 
 ## Changing people and structure
 

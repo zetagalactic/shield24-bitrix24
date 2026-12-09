@@ -36,7 +36,9 @@ Per-method versions come from a verified list, never from the name: `crm.item.li
 
 ## Batch
 
-`batch` runs up to 50 commands in one request. Every command past 50 fails with `ERROR_BATCH_LENGTH_EXCEEDED`, and a batch inside a batch with `ERROR_BATCH_METHOD_NOT_ALLOWED`.
+**Batch first.** When a job needs two or more calls, send them as one `batch` by default: several reads for one screen, or one list under several filters.
+
+`batch` runs up to 50 commands in one request. The first 50 run and every command past them fails with `ERROR_BATCH_LENGTH_EXCEEDED`; a batch inside a batch, or a file upload or download, fails with `ERROR_BATCH_METHOD_NOT_ALLOWED`.
 
 ```json
 {
@@ -51,8 +53,9 @@ Per-method versions come from a verified list, never from the name: `crm.item.li
 - Commands run in order, and a later one can use an earlier result with the reference shown above.
 - The answer is HTTP 200 even when commands fail. Look in `result_error`, keyed like `cmd`; results are in `result`, with `result_total` and `result_next` for lists.
 - `halt` set to 0 runs every command; 1 stops at the first error.
+- **Counts without paging.** For a count per person, stage or period, send one list command per filter with a one-field select. `result_total` holds each command's count, so 50 counts cost one request and no page is read. Name each command by what it counts.
 - Batch saves requests against the rate limit, not time: the time of its commands counts, at half weight, against the method time of `batch` itself.
-- REST 3.0 has its own batch, a JSON list of objects with method and query, at /rest/api/. There an error in one element fails the whole batch. Through a gateway endpoint a REST 3.0 batch is refused, and event methods cannot run inside any batch (`reach-rest`).
+- REST 3.0 has its own batch, a JSON list of objects with method and query, at /rest/api/. There an error in one element fails the whole batch. Through a gateway endpoint every call in it is checked, and event methods cannot run inside any batch (`reach-rest`).
 
 ## Paging
 
@@ -60,7 +63,7 @@ Per-method versions come from a verified list, never from the name: `crm.item.li
 - For many items, never step `start` by 50: every page with `start` of 0 or more recounts `total`, which is slow on large data. The docs measured 49.9 seconds with the count against 0.098 seconds without it.
 - Read by key instead: `order` by id ascending, a filter greater than the last id you got, and `start: -1`, which skips the count. Repeat until a page holds fewer than 50.
 - A method supports this when one call with `start: -1` on more than 50 items returns no `next` and a `total` of 0 or none. REST 3.0 pages with `pagination` instead.
-- Items deleted, or rights changed, during a long read can shift the set. Pause between requests.
+- Items deleted, or rights changed, during a long read can shift the set. Pause between requests: the docs' example waits half a second. A recurring export or sync: `solution-design`.
 
 ## Filters
 
@@ -106,7 +109,7 @@ REST 3.0 writes conditions as lists, such as field, `in`, values, and refuses an
 
 - Apps calling one portal from the same IP share the counter. At 2 a second that is about 172,800 requests a day.
 - `operating` in the time object shows the method time used so far. On-premise servers set their own limits.
-- REST is not built for mass export. Keep bulk data outside Bitrix24 and send only what people use.
+- REST is not built for mass export. Keep bulk data outside Bitrix24 and send only what people use. For reports on large data the docs point to BI Builder, which does not go through REST.
 
 ## Errors
 
@@ -134,9 +137,9 @@ A method error comes back the same on every retry: fix the request first. Log th
 
 - Retry only what the table says, after the wait it says; through a gateway endpoint, only what `reach-rest` allows.
 - An add, update, delete, or a batch with writes that timed out, failed with a 500 or gave no answer may have run. /rest/ has no protection against duplicates. Read the data first (search for a value you wrote), then decide, and say what you found.
-- At /rest/api/, on a method that creates, changes or deletes data, an Idempotency-Key header (1 to 255 printable ASCII characters) makes a repeat with the same key and body return the stored answer for 24 hours, marked with Idempotent-Replayed. A key counts per app or webhook, user and method; the same key with another body answers 422. Only a success is stored, two requests sent at once may both run, and /rest/ ignores the header. Whether it reaches Bitrix24 through a gateway endpoint is [not confirmed]: check that the answer carries the header back.
+- At /rest/api/, on a method that creates, changes or deletes data, an Idempotency-Key header (1 to 255 printable ASCII characters) makes a repeat with the same key and body return the stored answer for 24 hours, marked with Idempotent-Replayed. A key counts per app or webhook, user and method; the same key with another body answers 422. Only a success is stored, two requests sent at once may both run, and /rest/ ignores the header. A gateway endpoint does not pass the header on to Bitrix24: there, read before you repeat.
 - For bulk writes, go in small chunks and keep the last id done, so a stop can resume without repeats.
 
 ## Docs note
 
-Checked 2026-11-28: the docs mark `crm.item.list` deprecated in favour of the REST 3.0 lists named per record type, and the /rest/ `crm.deal.list` in favour of the REST 3.0 method of the same name. Both still work, stay allowed, and this set teaches them.
+Checked 2026-12-09: the docs mark `crm.item.list` deprecated in favour of the REST 3.0 lists named per record type, and the /rest/ `crm.deal.list` in favour of the REST 3.0 method of the same name. Both still work, stay allowed, and this set teaches them.

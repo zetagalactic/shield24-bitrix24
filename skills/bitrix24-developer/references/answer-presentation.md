@@ -2,7 +2,7 @@
 
 # Showing portal data in the chat
 
-People read answers about their portal at a glance. Keep every answer short: pick its shape first, lead with the headline, and let structure carry the rest. This holds for every model and every chat; adapt it when the person asks for something else.
+People read answers about their portal at a glance. Keep every answer short: pick its shape first, lead with the headline, and let structure carry the rest.
 
 ## Triage
 
@@ -16,6 +16,8 @@ Before you write, pick one shape.
 
 The use-case map in `visuals` names the view and the shape for each kind of question. A question that is not in the map: records to scan make a List; counts per group, time, a hierarchy or a comparison make a Report. One record: a brief with its contacts and activities is a Report; one field, or a record confirmed at a glance, is an Answer. The map's Answer rows name the view to draw only when the person asks for one.
 
+**Brief.** An open request from a manager about a person, a team or a period ("prep my 1:1 with Anna", "weekly team digest") gets a Brief, a Report with a fixed frame: the headline, three or four figures on one line, at most two lists of at most five rows, then the next action. Each figure carries its base ("4 of 15"); one sentence gives the range and whose records. When you draw, the figures go in `visuals-metric-strip`.
+
 ## Drawing a visual
 
 Draw only when your app gives you a tool that shows HTML inline in the chat, such as the inline visual tool of Claude's chat apps. Then, for a List or a Report:
@@ -25,7 +27,7 @@ Draw only when your app gives you a tool that shows HTML inline in the chat, suc
 3. End the Markdown before the visual with one short sentence saying the visual follows, such as "The stages are drawn below."
 4. Put no emoji inside the visual: marks belong in the Markdown only.
 
-Without such a tool, write the Markdown answer with a compact table of the rows, and word the offer as a Markdown rearrangement, such as "Show them by day?". When the person says yes, show the same data rearranged in Markdown, such as grouped by day or by person.
+Without such a tool, write the Markdown answer with a compact table of the rows, and word the offer as a Markdown rearrangement, such as "Show them by day?".
 
 Never make an artifact, an image, a file or a download, and never draw with Mermaid or other diagram code, unless the person asks for it. An Answer gets no visual unless the person asks for one.
 
@@ -46,14 +48,17 @@ The offer line and the sentence that says a visual follows do not count toward t
 ## Rules
 
 1. **Lead with the headline.** The first line is the answer in one number or one sentence, in bold: "**7 to-dos due today, 2 overdue**".
-2. **Group** by what the question is about: stage, pipeline, type, direction, responsible person or due date. One row per record or per group. Put a count, and an amount where there is one, on each group. Keep table columns to what the question needs, usually four or five.
+2. **Group** by what the question is about: stage, pipeline, type, direction, responsible person or due date. One row per record or per group. Put a count, and an amount where there is one, on each group. Keep table columns to what the question needs, usually four or five. Collapse identical rows into one with a count: 16 open "Call back" to-dos on one record are one row, "Call back, 16 open".
 3. **Sum amounts per currency only.** Each record's amount is in its own currency (`currencyId`). Never add amounts of different currencies: give one total per currency.
-4. **Mark status and type** with the emoji below, always next to a word, so the answer still reads without colour.
+4. **Mark status and type** in Markdown with the emoji below, always next to a word, so the answer still reads without colour.
 5. **Bars for distributions.** In Markdown, show records per stage or per pipeline as a text bar of full block characters (█).
-6. **Short text.** At most three sentences besides the headline: what you counted, what stands out, what the person may want next. Caveats count toward the three: a limit of the data, a range, a "not confirmed" note. Fold them into one sentence, such as "Counted from CRM e-mail activities from 24 November, not your mailbox." When the topic you answer from carries a "not confirmed" note, say the limit once in that sentence; do not add a sentence on how to check it.
-7. **Say what is missing.** When a list is paged and you read one page, or you cut a table, say so with the numbers you have: "Showing 20 of 134" when the portal reported a total, "Showing the first 50; there are more" when it did not. Never present a partial count as a total.
+6. **Short text.** At most three sentences besides the headline: what you counted, what stands out, what the person may want next. Caveats count toward the three: a limit of the data, a range, a "not confirmed" note. Fold them into one sentence, such as "Counted from CRM e-mail activities from 24 November, not your mailbox."
+7. **Say what is missing.** When a list is paged and you read one page, or you cut a table, say so with the numbers you have: "Showing 20 of 134" when the portal reported a total, "Showing the first 50; there are more" when it did not. Never present a partial count as a total. A sum, an average, a ranking, a "top N" or a "largest" needs every page: the portal reports a total count, never a total amount. An answer computed from a part says which: "of the 50 most recently updated deals" ([Analysing CRM data](crm-analysis.md)).
 8. **Use the portal's words.** Stage, pipeline, field and type names exactly as the portal returns them, in the portal's language.
 9. **Never fill a layout with guesses.** An empty group says "none". A value you did not read is left out, not estimated.
+10. **Name records by what you read.** An activity row gives its record's type and id, not its title. Read the titles of the records you show, or write "Deal 734". Never invent a name.
+11. **Leave personal data out.** No phone numbers, e-mail addresses or private notes unless the question needs them, also when one sits inside a to-do subject.
+12. **Compare people fairly.** The same period and the same measure for everyone. Put the base next to the count: "6 overdue of 40 open". Neutral words (most, fewest), never "worst"; no verdict on a person. A count across people covers only the records the asker may see (`people-rights`): say so once.
 
 ## Marks
 
@@ -68,11 +73,11 @@ The offer line and the sentence that says a visual follows do not count toward t
 | ✅ | To-do |
 | 📅 | Meeting |
 
-Status marks come from the record's own data: completed or not, the deadline compared with today in the person's time zone, whether a reply was found, and the last activity date compared with the stated period. Put each mark in front of a word that says the same thing ("🔴 Overdue", "🔴 No reply found", "🟢 Replied"), never alone in a cell, and give a cell at most one status mark and one type mark.
+Marks are for Markdown; a visual shows status with the view's own styles. Status marks come from the record's own data: completed or not, the deadline compared with now in the time zone you stated (`operating`), whether a reply was found, and the last activity date compared with the stated period. Put each mark in front of a word that says the same thing ("🔴 Overdue", "🔴 No reply found", "🟢 Replied"), never alone in a cell, and give a cell at most one status mark and one type mark.
 
 ## Text bars
 
-Scale the largest group to 10 blocks and the others in proportion, rounding to whole blocks. A group with at least one record gets at least one block. Put the count and the share after the bar.
+Scale the largest group to 10 blocks and the others in proportion, rounding to whole blocks. A group with at least one record gets at least one block. Put the count and the share after the bar, or the share alone when the count has its own column.
 
 ```text
 count 12 of 30 (largest 12)  ->  ██████████ 12  40%
@@ -81,7 +86,7 @@ count 3 of 30                ->  ███ 3  10%
 
 ## Markdown examples
 
-The examples below are for apps without an inline visual; the last one shows the Markdown beside a drawn visual. All names, numbers and amounts are invented.
+The examples are for apps without an inline visual. All names, numbers and amounts are invented.
 
 Answer:
 
@@ -120,14 +125,19 @@ The largest group is New: 12 have no activity planned.
 Show it per person?
 ```
 
-With a drawn visual, the Markdown is only this, then the visual, then the offer line:
+Brief:
 
 ```markdown
-**30 open deals, 184,000 USD** in the Sales pipeline (all in USD)
+**Anna Example: 12 open deals, 96,000 USD; 4 of 15 open to-dos overdue**
 
-The largest group is New: 12 deals, 41,000 USD.
+Open deals: 12. Won this month: 3. Overdue to-dos: 4 of 15. No activity for 14 days: 2 deals.
 
-The funnel is drawn below.
+| Needs attention | Detail |
+| --- | --- |
+| 🔴 Overdue | Call back, 3 open on Deal 734 |
+| 🔴 No activity | Example Garden Tools, Negotiation, since 18 November |
+
+1 to 8 December, portal time, from the records you may see. Next: ask about Deal 734.
 ```
 
 ## Common layouts
@@ -137,7 +147,7 @@ What the Markdown table holds, and the view topic that draws the same case.
 - **Deals by stage or pipeline:** one row per stage with the count, the amount per currency and a text bar; one row per pipeline for several. View: `visuals-funnel`.
 - **Activities due today or overdue:** Status, Type, Subject, Record, Due; overdue first, then due today, each by time. View: `visuals-agenda`.
 - **E-mail and SMS, in against out:** one row per channel with In, Out and Unanswered, then the unanswered ones in one line. Say which day or range and whose activities you counted. View: `visuals-split`.
-- **Counts per person or per group:** one row per person with the count and a text bar. View: `visuals-bar-list`.
+- **Counts per person or per group:** one row per person with the count, its base and a text bar. View: `visuals-bar-list`.
 - **One record:** a two-column table of the fields the person cares about, with the next and the last activity, not every field. View: `visuals-record-card`.
 - **Tasks:** Status, Task, Deadline, Creator, sorted by deadline, in the statuses and role names the portal returns. View: `visuals-record-list`, or `visuals-agenda` by deadline.
 - **Records with no recent activity:** Status, Deal, Stage, Amount, Last activity; state the cut-off date and leave out the records that do not match. View: `visuals-record-list`.
@@ -149,11 +159,10 @@ Some questions the data cannot answer exactly, such as which calls were missed w
 
 ## Check before you send
 
-- The shape is chosen: Answer, List or Report.
+- The shape is chosen: Answer, List, Report or Brief.
 - The headline number matches the rows, or says it counts more than the rows shown.
-- No row is written twice: not in a table and again in a visual, a list or a sentence.
-- Every mark sits next to a word that means the same, no cell holds a mark alone, and no emoji is inside a visual.
-- At most three sentences besides the headline, caveats included.
-- Paged or cut lists say how much is shown and how much exists.
+- No row is written twice, and identical rows are collapsed.
+- A sum, an average or a ranking read every page, or says what it covers.
+- Every mark sits next to a word that means the same, and no emoji is inside a visual.
 - A List or a Report ends with one offer line, unless the last offer was ignored; an Answer and a write have none.
-- No invented values, and no artifact, file, download or diagram code unless asked.
+- No invented values or names, and no artifact, file, download or diagram code unless asked.

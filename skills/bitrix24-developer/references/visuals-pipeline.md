@@ -5,7 +5,7 @@
 Paste the core kit from [Drawing answers as inline visuals](visuals.md), then this add-on, in one style block per visual.
 
 ```css
-.oia-stages{display:flex;flex-wrap:wrap;gap:4px}.oia-stages>.oia-metric{flex:1 1 104px;padding:8px 10px}.oia-funnel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:6px 10px;align-items:center}.oia-funnel>*,.oia-lane .oia-card>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.oia-funnel>:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}.oia-fun{display:flex;justify-content:center;height:22px}.oia-lane{padding:8px;border-radius:12px;background:var(--oia-soft)}.oia-lane .oia-card{padding:8px 10px;border-radius:8px;font-weight:500}.oia-lane .oia-badge{margin-left:auto}.oia-wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.oia-card>.oia-section{margin:12px 0 4px}.oia-won{background:color-mix(in srgb,var(--oia-ok) 14%,transparent)}.oia-lost{background:color-mix(in srgb,var(--oia-bad) 14%,transparent)}.oia-card-head>.oia-badge{margin-left:auto}.oia-row>i{flex:none;font-size:18px;color:var(--oia-fg2)}
+.oia-stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:4px}.oia-stages>.oia-metric{padding:8px 10px}.oia-funnel{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto;gap:6px 10px;align-items:center}.oia-funnel>*,.oia-lane .oia-card>*{min-width:0;overflow-wrap:anywhere}.oia-funnel>:nth-child(3n){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.oia-fun{height:22px}.oia-lane{padding:8px;border-radius:12px;background:var(--oia-soft)}.oia-lane .oia-card{padding:8px 10px;border-radius:8px;font-weight:500}.oia-lane .oia-badge{flex:none;margin-left:auto}.oia-wide{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.oia-card>.oia-section{margin:12px 0 4px}.oia-won{background:color-mix(in srgb,var(--oia-ok) 8%,transparent)}.oia-lost{background:color-mix(in srgb,var(--oia-bad) 8%,transparent)}.oia-card-head>.oia-badge{margin-left:auto}.oia-row>i{flex:none;font-size:18px;color:var(--oia-fg2)}
 ```
 
 ### Pipeline
@@ -17,14 +17,14 @@ A pipeline's stage structure: every stage in order and in its portal colour, won
 <h2 class="oia-sr">{one sentence: stages and counts}</h2>
 <h3 class="oia-section">{pipeline name}</h3>
 <div class="oia-stages">
-<div class="oia-metric {won or lost class}"><div class="oia-metric-label"><span class="oia-dot" style="--c:{stage colour}"></span> {stage name}<span class="oia-sr">, {won or lost}</span></div><div class="oia-metric-value">{count}</div><div class="oia-metric-sub">{amount} {currency}</div><div class="oia-metric-sub">{range}</div></div>
+<div class="oia-metric {won or lost class}"><div class="oia-metric-label"><span class="oia-dot" style="--c:{stage colour}"></span> {stage name}</div><div class="oia-metric-value">{count}</div><div class="oia-metric-sub">{amount} {currency}</div><div class="oia-metric-sub">{Won or Lost}, {range}</div></div>
 </div>
 <div class="oia-note">Showing {stages shown} of {stage total} stages.</div>
 <div class="oia-note">Showing {pipelines shown} of {pipeline total} pipelines.</div>
 </div>
 ```
 
-Fill: every stage in portal order, one tile each. Stage colour: the colour the portal returns for the stage, else var(--oia-s5). A won stage (semantics S) gets oia-won as its class and "won" in the oia-sr span; a lost stage (F) gets oia-lost and "lost"; an open stage drops the class and the whole oia-sr span. Never judge won or lost by the title. Count: the records in the stage; a count of 0 shows 0. One amount sub per currency, never summed; no amounts: drop the amount sub. When only the stage names are asked, drop the value and every sub. Won and lost stages count only the records closed in the period asked, else this month, and their last sub names that range ("1 to 30 Nov"); open stages drop the range sub.
+Fill: every stage in portal order, one tile each. Stage colour: the colour the portal returns for the stage, else var(--oia-s5). A won stage (semantics S) gets oia-won as its class and a last sub that starts with the word "Won"; a lost stage (F) gets oia-lost and "Lost"; an open stage drops the class and that sub. The word carries the status, the tint only supports it. Never judge won or lost by the title. Count: the records in the stage; a count of 0 shows 0. One amount sub per currency, never summed; no amounts: drop the amount sub. When only the stage names are asked, drop the value and every sub but the word "Won" or "Lost". Won and lost stages count only the records closed in the period asked, else this month, and their last sub names that range ("Won, 1 to 30 Nov").
 Cuts: at most 12 stages per pipeline. Keep every won and lost stage, fill the rest with the first open stages in portal order, and add the stage note. At most 3 pipelines, each with its own section and stages block: the main pipeline first, then the ones the person named, then portal order, and add the pipeline note. When nothing is cut, drop that note.
 
 ```html
@@ -33,7 +33,7 @@ Cuts: at most 12 stages per pipeline. Keep every won and lost stage, fill the re
 <h3 class="oia-section">Sales</h3>
 <div class="oia-stages">
 <div class="oia-metric"><div class="oia-metric-label"><span class="oia-dot" style="--c:#39a8ef"></span> New</div><div class="oia-metric-value">12</div></div>
-<div class="oia-metric oia-won"><div class="oia-metric-label"><span class="oia-dot" style="--c:#7bd500"></span> Deal won<span class="oia-sr">, won</span></div><div class="oia-metric-value">5</div><div class="oia-metric-sub">38,000 USD</div><div class="oia-metric-sub">1 to 30 Nov</div></div>
+<div class="oia-metric oia-won"><div class="oia-metric-label"><span class="oia-dot" style="--c:#7bd500"></span> Deal won</div><div class="oia-metric-value">5</div><div class="oia-metric-sub">38,000 USD</div><div class="oia-metric-sub">Won, 1 to 30 Nov</div></div>
 </div>
 </div>
 ```
